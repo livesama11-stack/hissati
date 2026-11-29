@@ -209,7 +209,11 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
 <symbol id="i-door" viewBox="0 0 24 24"><path d="M13 4h6v16h-6M9 8l-4 4 4 4M5 12h10" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-food" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 004 0V3M8 12v9M17 3c-2 0-3.2 3-3.2 6.2 0 2.4 1 3.8 3.2 3.8V21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
 <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7.5h18V11H3zM12 7.5V20M12 7.5C10.5 3.5 7 4 7.8 7M12 7.5c1.5-4 5-3.5 4.2-.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-<symbol id="i-nopen" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19.5 7.7l-3.2-3.2L5 15.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-nopen" viewBox="0 0 24 24"><path d="M4 21l1.1-4.6L16.4 5.1l3.5 3.5L8.6 19.9z" fill="currentColor"/><path d="M4 21l1.1-4.6 3.5 3.5z" style="fill:var(--c,#ec4899)" opacity=".5"/><path d="M2.6 2.6l6.4 6.4M9 2.6L2.6 9" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+<symbol id="i-bookq" viewBox="0 0 24 24"><path d="M12 6.2C9.6 4.6 6.3 4.3 2.6 5.3v13.4c3.7-1 7-.7 9.4.9 2.4-1.6 5.7-1.9 9.4-.9V5.3c-3.7-1-7-.7-9.4.9z" fill="currentColor"/><path d="M12 6.2v13.4" stroke="var(--c,#e5383b)" stroke-width="1" opacity=".45"/><text x="7.3" y="15.8" font-size="10" font-weight="900" text-anchor="middle" font-family="Arial,sans-serif" style="fill:var(--c,#e5383b)">?</text><text x="16.7" y="15.8" font-size="10" font-weight="900" text-anchor="middle" font-family="Arial,sans-serif" style="fill:var(--c,#e5383b)">?</text></symbol>
+<symbol id="i-bookok" viewBox="0 0 24 24"><path d="M12 6.2C9.6 4.6 6.3 4.3 2.6 5.3v13.4c3.7-1 7-.7 9.4.9 2.4-1.6 5.7-1.9 9.4-.9V5.3c-3.7-1-7-.7-9.4.9z" fill="currentColor"/><path d="M12 6.2v13.4" stroke="var(--c,#e5383b)" stroke-width="1" opacity=".45"/><path d="M5 12.3l1.6 1.6 3-3.2M14.4 12.3l1.6 1.6 3-3.2" fill="none" style="stroke:var(--c,#16b3a3)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sleep" viewBox="0 0 24 24"><mask id="mmoon"><rect width="24" height="24" fill="#fff"/><circle cx="11.2" cy="12.4" r="5.6" fill="#000"/></mask><circle cx="7.6" cy="15.6" r="6.6" fill="currentColor" mask="url(#mmoon)"/><text x="13.2" y="14.6" font-size="8" font-weight="900" font-family="Arial,sans-serif" fill="currentColor">Z</text><text x="17.6" y="8.8" font-size="6" font-weight="900" font-family="Arial,sans-serif" fill="currentColor">Z</text><text x="20.8" y="4.4" font-size="4.3" font-weight="900" font-family="Arial,sans-serif" fill="currentColor">Z</text></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M3 6.5l6.2 6.2 4-4 7.8 7.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 10.5v6.5H15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
 <symbol id="t-follow" viewBox="0 0 24 24"><path d="M5 4h14v17H5zM9 9l2 2 4-4M9 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="t-att" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -303,7 +307,7 @@ const BEH0=[
  B('b1','صح',1,'c2','check','صحيح، اجابة صحيحة، احسنت، صح عليه'),
  B('b2','متقن',1,'c2','target','اتقن، متمكن'),
  B('b3','حفظ',1,'c2','book','حافظ، سمّع، تسميع'),
- B('b4','حل الواجب',0.5,'c1','pen','حل واجبه، سوى الواجب، واجبه'),
+ B('b4','حل الواجب',0.5,'c1','bookok','حل واجبه، سوى الواجب، واجبه'),
  B('b5','مميز',2,'c1','star','ممتاز، رائع، مبدع، شاطر، بطل، متميز، ذكي'),
  B('b6','نجمة',1,'c1','star','نجمه، نجوم، نجمتين'),
  B('b7','مشاركة',1,'c1','hand','شارك، يشارك، مشاركه، تفاعل، متفاعل'),
@@ -311,13 +315,13 @@ const BEH0=[
  B('b9','تطبيق عملي',5,'c1','bulb','نشاط عملي، تطبيق'),
  B('b10','إنجاز مشروع',2,'c1','layers','مشروع، انجز المشروع'),
  B('n1','خطأ',-1,'c2','x','غلط، خاطئ، اكس، إكس، اجابة خاطئة، خطا عليه'),
- B('n2','لم يحل الواجب',-0.5,'c1','pen','ما حل الواجب، ما حل، ماحل، ما سوى الواجب، بدون واجب'),
+ B('n2','لم يحل الواجب',-0.5,'c1','bookq','ما حل الواجب، ما حل، ماحل، ما سوى الواجب، بدون واجب'),
  B('n3','مشاغب',-2,'c1','alert','يشاغب، مزعج، ازعاج، فوضى، فوضوي'),
- B('n4','لا مبالاة',-1,'c1','moon','غير مبالي، مهمل، اهمال'),
+ B('n4','لا مبالاة',-1,'c1','down','غير مبالي، مهمل، اهمال'),
  B('n5','التحدث أثناء الدرس',-1,'c1','chat','يتكلم، يسولف، كثير الكلام، سوالف'),
  B('n6','لم يحضر القلم',-1,'c1','nopen','نسي القلم، بدون قلم، ما جاب القلم'),
  B('n7','نسيان الكتاب',-0.5,'c1','book','نسي الكتاب، ما جاب الكتاب، بدون كتاب'),
- B('n8','النوم في الحصة',-0.5,'c1','moon','نايم، نام، ينام'),
+ B('n8','النوم في الحصة',-0.5,'c1','sleep','نايم، نام، ينام'),
  B('n9','الأكل في الحصة',-2,'c1','food','ياكل، اكل'),
  B('n10','استخدام الهاتف',-0.5,'c1','phone','جوال، الجوال، الهاتف'),
  B('n11','هروب من الحصة',-1,'c1','door','هرب، هروب، طلع بدون اذن')];
@@ -340,11 +344,13 @@ function applySeeds(){
     D[id]={att:{},man:{}};EV[id]=[];S.cur=id;S.seeds.push(sd.id);ch=true;
   }
   // تصحيحات أسماء بطلب المعلم
-  [].forEach(f=>{if(S.seeds.includes(f.id))return;S.classes.forEach(c=>c.students.forEach(st=>{if(st.n===f.from)st.n=f.to}));S.seeds.push(f.id);ch=true});
   // طالب جديد في الصف الخامس
-  if(!S.seeds.includes('add-abubakr')){const c5=S.classes.find(c=>c.name==='الصف الخامس');S.seeds.push('add-abubakr');ch=true}
   // الفترة الثانية بدأت الأحد ٢١/٥/١٤٤٨هـ
   if(!S.seeds.includes('fix-p2-start')){if(!S.periods)upgrade();const p2=S.periods.find(x=>x.id==='p2');if(p2)p2.from=20261101;S.curP='p2';S.seeds.push('fix-p2-start');ch=true}
+  // طلاب جدد في الصف الرابع (من تحضيري)
+  // أيقونة الواجب: كتاب مفتوح بعلامة استفهام / بعلامة صح
+  if(!S.seeds.includes('icons-v2')){S.beh.forEach(b=>{if(b.id==='n8')b.ic='sleep';if(b.id==='n4')b.ic='down';if(b.id==='n6')b.ic='nopen'});S.seeds.push('icons-v2');ch=true}
+  if(!S.seeds.includes('icons-book')){S.beh.forEach(b=>{if(b.id==='n2')b.ic='bookq';if(b.id==='b4')b.ic='bookok'});S.seeds.push('icons-book');ch=true}
   // ترتيب الطلاب هجائياً في كل الفصول
   if(!S.seeds.includes('sort-alpha')){S.classes.forEach(sortClass);S.seeds.push('sort-alpha');ch=true}
   return ch;

@@ -79,8 +79,10 @@ main{padding:14px max(4vw,14px);max-width:1100px;margin:0 auto}
 .nm{flex:1}
 .nm b{display:block;font-size:15px;line-height:1.35}
 .today{display:flex;gap:3px;flex-wrap:wrap;margin-top:4px;min-height:20px}
-.mini{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff}
-.mini svg{width:12px;height:12px}
+.mini{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.mini svg{width:13px;height:13px}
+.gl{--c:#22b14c;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.9),rgba(255,255,255,0) 36%),linear-gradient(155deg,color-mix(in srgb,var(--c) 62%,#fff) 0%,var(--c) 52%,color-mix(in srgb,var(--c) 72%,#000) 100%);box-shadow:0 3px 7px color-mix(in srgb,var(--c) 45%,transparent),inset 0 -3px 5px rgba(0,0,0,.18),inset 0 2px 2px rgba(255,255,255,.45)}
+.gl svg{filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.35))}
 .pill{font-weight:800;font-size:13px;padding:3px 9px;border-radius:99px;white-space:nowrap}
 .pill.p{background:color-mix(in srgb,var(--pos) 14%,transparent);color:var(--pos)}
 .pill.n{background:color-mix(in srgb,var(--neg) 14%,transparent);color:var(--neg)}
@@ -106,11 +108,11 @@ nav.tabs svg{width:24px;height:24px}
 .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .colh{text-align:center;font-weight:800;border-radius:12px;padding:6px;color:#fff;margin-bottom:8px}
-.bh{display:flex;align-items:center;gap:8px;width:100%;padding:8px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;text-align:start;min-height:52px}
+.bh{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;text-align:start;min-height:60px;box-shadow:0 2px 6px rgba(10,30,60,.06)}
 .bh:active{transform:scale(.97)}
-.ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
-.ic svg{width:20px;height:20px}
-.bh span{flex:1;font-weight:700;font-size:14px;line-height:1.3}
+.ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.ic svg{width:23px;height:23px}
+.bh>span:not(.ic){flex:1;font-weight:700;font-size:14px;line-height:1.3}
 .bh em{font-style:normal;font-weight:800;font-size:13px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px}
@@ -125,6 +127,13 @@ nav.tabs svg{width:24px;height:24px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
 .stat b{display:block;font-size:26px;line-height:1.1}
 .stat small{color:var(--mute);font-weight:700}
+.periods{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.per{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:var(--card);border:2px solid var(--line);text-align:start}
+.per.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,var(--card))}
+.per b{display:block;font-size:15px}.per small{color:var(--mute);font-size:12px}
+.pnum{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.sumc{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:99px;background:var(--soft);font-weight:700;font-size:13px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;background:var(--card);border-radius:14px;overflow:hidden}
 th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center;font-size:14px}
@@ -169,7 +178,7 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
 .sync{font-size:12px;opacity:.85;white-space:nowrap}
 .note{font-size:12px;color:var(--mute)}
 .choice{display:block;width:100%;text-align:start;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:8px;font-weight:700;min-height:48px}
-@media(max-width:600px){.brand{font-size:19px}.cmd{margin-top:-50px}.go{display:none}.cols{gap:6px}.bh{padding:6px}.bh span{font-size:13px}.ic{width:30px;height:30px}.brow{grid-template-columns:minmax(0,1fr) 60px 44px}.brow select{grid-column:1/3}}
+@media(max-width:600px){.brand{font-size:19px}.cmd{margin-top:-50px}.go{display:none}.cols{gap:6px}.bh{padding:6px}.bh>span:not(.ic){font-size:13px}.ic{width:30px;height:30px}.brow{grid-template-columns:minmax(0,1fr) 60px 44px}.brow select{grid-column:1/3}}
 </style>
 </head>
 <body>
@@ -362,7 +371,18 @@ async function flush(){
 function saveAll(){mark('meta');S.classes.forEach(c=>{mark('cls_'+c.id);evs(c.id).forEach(e=>dirty.add(evChunk(e)))});queueSave()}
 function setSync(t){$('#sync').textContent=t}
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem('hissati_v1')||'null');if(j&&j.S){S=j.S;D=j.D||{};EV=j.EV||{};return true}}catch(e){}return false}
-function upgrade(){S.opt=S.opt||{auto:true,ai:true};if(S.opt.speak==null)S.opt.speak=true;S.classes.forEach(c=>{dat(c.id);evs(c.id)});if(!S.classes.find(c=>c.id===S.cur))S.cur=S.classes[0]&&S.classes[0].id}
+function upgrade(){if(!S.periods){S.periods=[{id:'p1',n:'الفترة الأولى',from:0},{id:'p2',n:'الفترة الثانية',from:20261129}];S.curP='p2'}if(!S.periods.find(x=>x.id===S.curP))S.curP=S.periods[S.periods.length-1].id;S.opt=S.opt||{auto:true,ai:true};if(S.opt.speak==null)S.opt.speak=true;S.classes.forEach(c=>{dat(c.id);evs(c.id)});if(!S.classes.find(c=>c.id===S.cur))S.cur=S.classes[0]&&S.classes[0].id}
+function loadDocs(docs){
+  const meta=docs.find(d=>d.id==='meta');const cur=S&&S.cur;
+  S=JSON.parse(meta.data().S);D={};EV={};
+  for(const d of docs){
+    if(d.id.startsWith('cls_'))D[d.id.slice(4)]=JSON.parse(d.data().d);
+    else if(d.id.startsWith('ev_')){const cid=d.id.split('_')[1];(d.data().e||[]).forEach(r=>{const [i,s2,b,p,dd,t,g]=r.split('|');evs(cid).push({i,s:s2,b,p:+p,d:+dd,t:+t,g,c:cid})})}
+  }
+  Object.values(EV).forEach(a=>a.sort((x,y)=>x.t-y.t));
+  if(cur&&S.classes.some(c=>c.id===cur))S.cur=cur;
+  upgrade();
+}
 async function initCloud(){
   try{
     db=await CU('db');const user=await CU('user');
@@ -371,16 +391,17 @@ async function initCloud(){
     col=db.collection('data/users/'+id);
     const snap=await Promise.race([col.get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
     const docs=snap.docs.filter(d=>d.exists);
-    const meta=docs.find(d=>d.id==='meta');
-    if(meta){
-      S=JSON.parse(meta.data().S);D={};EV={};
-      for(const d of docs){
-        if(d.id.startsWith('cls_'))D[d.id.slice(4)]=JSON.parse(d.data().d);
-        else if(d.id.startsWith('ev_')){const cid=d.id.split('_')[1];(d.data().e||[]).forEach(r=>{const [i,s,b,p,dd,t,g]=r.split('|');evs(cid).push({i,s,b,p:+p,d:+dd,t:+t,g,c:cid})})}
-      }
-      Object.values(EV).forEach(a=>a.sort((x,y)=>x.t-y.t));
-      upgrade();if(applySeeds()){upgrade();saveAll()}localSave();render();setSync('✓ محفوظ في حسابك');
-    }else{saveAll()}
+    if(docs.find(d=>d.id==='meta')){loadDocs(docs);if(applySeeds()){upgrade();saveAll()}localSave();render();setSync('✓ محفوظ في حسابك')}
+    else{saveAll()}
+    // تحديث مباشر: ما يسجّله Claude من المحادثة يظهر فوراً في التطبيق
+    let first=true;
+    col.onSnapshot(sn=>{
+      if(first){first=false;return}
+      if(sn.metadata.hasPendingWrites||saving||dirty.size)return;
+      const ds=sn.docs.filter(d=>d.exists);if(!ds.find(d=>d.id==='meta'))return;
+      const before=JSON.stringify([S,D,EV]);loadDocs(ds);
+      if(JSON.stringify([S,D,EV])!==before){localSave();if(tab!=='set')render();showToast('وصل تحديث جديد',false)}
+    },()=>{});
   }catch(e){col=null;setSync('محفوظ على هذا الجهاز');console.warn(e)}
 }
 
@@ -392,7 +413,7 @@ let undoStack=[];
 function N(s){
   return String(s).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
    .replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[^ء-ي0-9a-z.\s]/gi,' ')
-   .replace(/(^|\s)(عبد|ابو|أبو)\s+(?=\S)/g,'$1$2').replace(/(^|\s)[وو](\d)/g,'$1$2').replace(/(\d)([^\d\s.])/g,'$1 $2').replace(/([^\d\s.])(\d)/g,'$1 $2').replace(/\s+/g,' ').trim().toLowerCase();
+   .replace(/(^|\s)(عبد|ابو|أبو)\s+(?=\S)/g,'$1$2').replace(/(^|\s)[وو](\d)/g,'$1$2').replace(/(^|\s)و(ما|لم|لا|عدم|له|لك)(?=\s|$)/g,'$1$2').replace(/(\d)([^\d\s.])/g,'$1 $2').replace(/([^\d\s.])(\d)/g,'$1 $2').replace(/\s+/g,' ').trim().toLowerCase();
 }
 const toks=s=>N(s).split(' ').filter(t=>t&&t!=='بن'&&t!=='ابن'&&t!=='ال');
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;const d=[];for(let x=0;x<=m;x++){d[x]=[x];}for(let y=0;y<=n;y++)d[0][y]=y;for(let x=1;x<=m;x++)for(let y=1;y<=n;y++){d[x][y]=Math.min(d[x-1][y]+1,d[x][y-1]+1,d[x-1][y-1]+(a[x-1]===b[y-1]?0:1));if(x>1&&y>1&&a[x-1]===b[y-2]&&a[x-2]===b[y-1])d[x][y]=Math.min(d[x][y],d[x-2][y-2]+1)}return d[m][n]}
@@ -469,7 +490,7 @@ function parseLocal(text){
 /* ============ التنفيذ ============ */
 function addEvent(sid,bid,g){const b=beh(bid);if(!b)return null;const c=cls();const e={i:uid(),s:sid,b:bid,p:b.p,d:day,t:Date.now(),g,c:c.id};evs(c.id).push(e);markEv(e);return e}
 function setAtt(sid,st,ops){const c=cls(),A=dat(c.id).att;A[day]=A[day]||{};const prev=A[day][sid]||null;if(prev===st)return false;if(st)A[day][sid]=st;else delete A[day][sid];ops.push({k:'att',cid:c.id,day,sid,prev});mark('cls_'+c.id);return true}
-function setMan(sid,cat,val,ops){const c=cls(),M=dat(c.id).man;M[sid]=M[sid]||{};const prev=M[sid][cat]??null;if(val==null||val==='')delete M[sid][cat];else M[sid][cat]=val;ops.push({k:'man',cid:c.id,sid,cat,prev});mark('cls_'+c.id)}
+function setMan(sid,cat0,val,ops){const cat=cat0.includes('|')?cat0:cat0+'|'+S.curP;const c=cls(),M=dat(c.id).man;M[sid]=M[sid]||{};const prev=M[sid][cat]??null;if(val==null||val==='')delete M[sid][cat];else M[sid][cat]=val;ops.push({k:'man',cid:c.id,sid,cat,prev});mark('cls_'+c.id)}
 function commit(ops,label,sids,say){
   if(!ops.length)return;
   if(fromCmd)confirmOut(true,say||label);
@@ -672,16 +693,23 @@ ${S.beh.map(b=>b.id+': '+b.n+' ['+b.p+'] '+(b.syn||'')).join('\n')}
 
 /* ============ الحسابات ============ */
 function ptsOf(cid,sid,dayOnly){return evs(cid).filter(e=>e.s===sid&&(!dayOnly||e.d===dayOnly)).reduce((a,e)=>a+e.p,0)}
-function catGrade(cid,sid,cat){
-  const m=(dat(cid).man[sid]||{})[cat.id];if(m!=null)return {v:+m,man:true};
-  const p=evs(cid).filter(e=>e.s===sid&&(beh(e.b)||{}).cat===cat.id).reduce((a,e)=>a+e.p,0);
+function pRange(pid){const ps=S.periods.slice().sort((a,b)=>a.from-b.from);const i=ps.findIndex(x=>x.id===pid);const p=ps[i]||ps[0];return {p,from:+p.from||0,to:ps[i+1]?+ps[i+1].from:1e9}}
+const inP=(e,pid)=>{const r=pRange(pid||S.curP);return e.d>=r.from&&e.d<r.to};
+const pName=pid=>(S.periods.find(x=>x.id===pid)||{n:''}).n;
+function catGrade(cid,sid,cat,pid){
+  pid=pid||S.curP;
+  const m=(dat(cid).man[sid]||{})[cat.id+'|'+pid];if(m!=null)return {v:+m,man:true};
+  const p=evs(cid).filter(e=>e.s===sid&&inP(e,pid)&&(beh(e.b)||{}).cat===cat.id).reduce((a,e)=>a+e.p,0);
   const v=Math.max(0,Math.min(cat.max,Math.round((+cat.base+p*cat.step)*2)/2));return {v,man:false,p};
 }
 const totalMax=()=>S.cats.reduce((a,c)=>a+ +c.max,0);
-function total(cid,sid){return S.cats.reduce((a,cat)=>a+catGrade(cid,sid,cat).v,0)}
+function total(cid,sid,pid){return S.cats.reduce((a,cat)=>a+catGrade(cid,sid,cat,pid).v,0)}
 
 /* ============ العرض ============ */
-const icon=(b,cls2='ic')=>`<span class="${cls2}" style="background:${b.p>=0?(b.ic==='star'?'var(--gold)':'var(--pos)'):'var(--neg)'}"><svg><use href="#i-${esc(b.ic||'star')}"/></svg></span>`;
+const BCOL={b1:'#21b04b',b2:'#14a7d6',b3:'#62bd3f',b4:'#16b3a3',b5:'#f2a900',b6:'#ffbf1a',b7:'#2f7fea',b8:'#27b86a',b9:'#f2c200',b10:'#8b5cf6',
+  n1:'#e5383b',n2:'#ef5466',n3:'#ff8a00',n4:'#f59e0b',n5:'#a855f7',n6:'#ec4899',n7:'#fb8c2e',n8:'#4f6bed',n9:'#f05a28',n10:'#d946ef',n11:'#dc2626'};
+const bcol=b=>b.col||BCOL[b.id]||(b.p>=0?'#21b04b':'#e5383b');
+const icon=(b,cls2='ic')=>`<span class="${cls2} gl" style="--c:${esc(bcol(b))}"><svg><use href="#i-${esc(b.ic||'star')}"/></svg></span>`;
 function render(){
   const c=cls();
   $('#clsTitle').textContent=c?(c.name+' — '+c.subject+' — '+ar(c.students.length)+' طالباً'):'';
@@ -723,19 +751,47 @@ function openBeh(ss,pre){
     const A=(dat(c.id).att[day]||{})[one.id];
     extra=`<h4 style="margin:14px 0 6px">الحضور</h4><div class="seg">${Object.entries(ATT).map(([k,t])=>`<button class="${k} ${A===k?'on':''}" data-a="${k}">${t}</button>`).join('')}</div>
     <h4 style="margin:16px 0 6px">سجل علامات الطالب (${ar(all.length)}) — اضغط أي علامة لترى تاريخها</h4>${all.length?days.map(dk=>{const de=all.filter(e=>e.d===dk);const sum=de.reduce((x,e)=>x+e.p,0);return `<div class="dayg"><div class="dayh"><b>${esc(hijri(kdate(dk),true))}</b><span class="pill ${sum>0?'p':sum<0?'n':'z'}">${sgn(sum)}</span></div>${de.map(e=>{const b=beh(e.b);return b?`<div class="logi evr" data-ev="${esc(e.i)}">${icon(b,'mini')}<span class="nm"><b>${esc(b.n)}</b> <b style="color:${b.p>=0?'var(--pos)':'var(--neg)'}">${sgn(e.p)}</b><span class="evw">${esc(when(e))}</span></span><button class="btn red" data-del="${esc(e.i)}">حذف</button></div>`:''}).join('')}</div>`}).join(''):'<p class="note">لا توجد علامات بعد</p>'}
-    <h4 style="margin:14px 0 6px">الدرجات</h4>${S.cats.map(cat=>{const g=catGrade(c.id,one.id,cat);return `<div style="margin-bottom:8px"><div class="row"><span class="nm" style="font-size:14px">${esc(cat.n)}</span><b>${ar(g.v)} / ${ar(cat.max)}</b></div><div class="barm"><i style="width:${g.v/cat.max*100}%"></i></div></div>`}).join('')}`;
+    <h4 style="margin:14px 0 6px">الدرجات — ${esc(pName(S.curP))}</h4>${S.cats.map(cat=>{const g=catGrade(c.id,one.id,cat);return `<div style="margin-bottom:8px"><div class="row"><span class="nm" style="font-size:14px">${esc(cat.n)}</span><b>${ar(g.v)} / ${ar(cat.max)}</b></div><div class="barm"><i style="width:${g.v/cat.max*100}%"></i></div></div>`}).join('')}
+    ${studentSummaryHTML(c,one)}`;
   }
   openSheet(`<div class="grab"></div><div class="row">${pre?`<span class="note">${esc(pre)}</span>`:''}<h3 class="nm">${one?esc(one.n):'تقييم '+ar(ss.length)+' طلاب'}</h3><button class="btn" data-close>إغلاق</button></div>
   ${one?`<div class="strip">${evs(c.id).filter(e=>e.s===one.id).slice().sort((x,y)=>y.t-x.t).map(e=>{const b=beh(e.b);return b?`<button class="sb" data-ev="${esc(e.i)}" aria-label="${esc(b.n)}">${icon(b,'mini')}</button>`:''}).join('')||'<span class="note">لا توجد علامات بعد</span>'}</div><div class="evinfo" id="evInfo">اضغط أي علامة لترى نوعها وتاريخ إضافتها</div>`:''}
   <div class="cols"><div><div class="colh" style="background:var(--pos)">إيجابي</div>${P.map(btn).join('')}</div><div><div class="colh" style="background:var(--neg)">سلبي</div>${Ng.map(btn).join('')}</div></div>${extra}`);
   $('#sheet').onclick=e=>{
-    const t=e.target.closest('[data-b],[data-a],[data-del],[data-close],[data-ev]');if(!t)return;
+    const t=e.target.closest('[data-b],[data-a],[data-del],[data-close],[data-ev],[data-copysum]');if(!t)return;
     if(t.dataset.ev&&!t.dataset.del&&t.dataset.b==null){const ev=evs(c.id).find(x=>x.i===t.dataset.ev);const b=ev&&beh(ev.b);if(b){const box=$('#evInfo');box.innerHTML='';const h=document.createElement('b');h.textContent=b.n+' ('+sgn(ev.p)+')';box.append(h,document.createElement('br'),'أُضيفت: '+when(ev));box.classList.add('on');document.querySelectorAll('.sb.on,.evr.on').forEach(x=>x.classList.remove('on'));document.querySelectorAll('[data-ev="'+CSS.escape(ev.i)+'"]').forEach(x=>x.classList.add('on'));box.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
     if(t.dataset.close!=null){closeSheet();return}
+    if(t.dataset.copysum!=null){navigator.clipboard.writeText(studentSummaryText(c,one)).then(()=>showToast('تم نسخ ملف الطالب',false),()=>showToast('تعذّر النسخ',false));return}
     if(t.dataset.b){applyBeh(ss,[t.dataset.b],1);if(multi){selected.clear();multi=false;closeSheet();render()}else openBeh(ss)}
     if(t.dataset.a){applyAtt(ss,t.dataset.a);openBeh(ss)}
     if(t.dataset.del){const a=evs(c.id);const ix=a.findIndex(x=>x.i===t.dataset.del);if(ix>-1){const ev=a[ix];a.splice(ix,1);markEv(ev);render();openBeh(ss)}}
   };
+}
+function studentStats(c,s){
+  const all=evs(c.id).filter(e=>e.s===s.id);const by={};all.forEach(e=>{by[e.b]=(by[e.b]||0)+1});
+  const att={};Object.entries(dat(c.id).att).forEach(([k,d])=>{const st=d[s.id];if(st&&st!=='present'){(att[st]=att[st]||[]).push(+k)}});
+  return {all,by,att,pts:all.reduce((a,e)=>a+e.p,0)};
+}
+function studentSummaryHTML(c,s){
+  const st=studentStats(c,s);const ps=S.periods.slice().sort((a,b)=>a.from-b.from);
+  return `<div class="card" style="margin-top:14px"><h4>ملف الطالب</h4>
+   <p class="note" style="margin:0 0 6px">${esc(c.name)} — مجموع النقاط ${sgn(st.pts)}</p>
+   <div class="sum">${Object.entries(st.by).map(([b,n])=>{const x=beh(b);return x?`<span class="sumc">${icon(x,'mini')}${esc(x.n)} ×${ar(n)}</span>`:''}).join('')||'<span class="note">لا توجد تقييمات</span>'}</div>
+   <p style="margin:8px 0 4px;font-weight:700;font-size:14px">الحضور</p>
+   <div class="sum">${['absent','late','excused','escaped'].map(k=>`<span class="sumc"><span class="att a-${k}">${ATT[k]}</span>${ar((st.att[k]||[]).length)}</span>`).join('')}</div>
+   ${(st.att.absent||[]).length?`<p class="note" style="margin:4px 0">أيام الغياب: ${st.att.absent.sort().map(k=>esc(hijri(kdate(k)))).join('، ')}</p>`:''}
+   <p style="margin:8px 0 4px;font-weight:700;font-size:14px">الدرجات حسب الفترات</p>
+   <div class="sum">${ps.map(p=>`<span class="sumc">${esc(p.n)}: ${frac(total(c.id,s.id,p.id),totalMax())}</span>`).join('')}</div>
+   <button class="btn" data-copysum="1" style="margin-top:6px">نسخ ملف الطالب</button></div>`;
+}
+function studentSummaryText(c,s){
+  const st=studentStats(c,s);const ps=S.periods.slice().sort((a,b)=>a.from-b.from);
+  return ['ملف الطالب: '+s.n,'الفصل: '+c.name+' — المادة: '+c.subject,'',
+   'التقييمات: '+(Object.entries(st.by).map(([b,n])=>{const x=beh(b);return x?x.n+' ×'+ar(n):''}).filter(Boolean).join('، ')||'لا يوجد'),
+   'مجموع النقاط: '+sgn(st.pts),
+   'الغياب: '+ar((st.att.absent||[]).length)+((st.att.absent||[]).length?' ('+st.att.absent.sort().map(k=>hijri(kdate(k))).join('، ')+')':''),
+   'التأخر: '+ar((st.att.late||[]).length)+' — الاستئذان: '+ar((st.att.excused||[]).length)+' — الهروب: '+ar((st.att.escaped||[]).length),
+   'الدرجات: '+ps.map(p=>p.n+' '+ar(total(c.id,s.id,p.id))+' من '+ar(totalMax())).join('، ')].join('\n');
 }
 function vAtt(v,c){
   const A=dat(c.id).att[day]||{};const cnt=k=>c.students.filter(s=>A[s.id]===k).length;
@@ -749,21 +805,24 @@ function vAtt(v,c){
   v.querySelectorAll('[data-a][data-s]').forEach(b=>b.onclick=()=>{const s=c.students.find(x=>x.id===b.dataset.s);const cur=(dat(c.id).att[day]||{})[s.id];if(cur===b.dataset.a){const ops=[];setAtt(s.id,null,ops);commit(ops,s.n+' ← إلغاء الرصد',[])}else applyAtt([s],b.dataset.a)});
 }
 function vGrades(v,c){
-  const rows=c.students.map(s=>({s,g:S.cats.map(cat=>catGrade(c.id,s.id,cat)),t:total(c.id,s.id),abs:Object.values(dat(c.id).att).filter(d=>d[s.id]==='absent').length,pts:ptsOf(c.id,s.id)}));
+  const r=pRange(S.curP);const inR=k=>k>=r.from&&k<r.to;
+  const rows=c.students.map(s=>({s,g:S.cats.map(cat=>catGrade(c.id,s.id,cat)),t:total(c.id,s.id),abs:Object.entries(dat(c.id).att).filter(([k,d])=>inR(+k)&&d[s.id]==='absent').length,pts:evs(c.id).filter(e=>e.s===s.id&&inP(e)).reduce((a,e)=>a+e.p,0)}));
   const avg=rows.length?rows.reduce((a,r)=>a+r.t,0)/rows.length:0;const full=rows.filter(r=>r.t>=totalMax()).length;
-  v.innerHTML=`<div class="stats"><div class="stat"><b>${ar(Math.round(avg*10)/10)}</b><small>متوسط الفصل من ${ar(totalMax())}</small></div><div class="stat"><b>${ar(full)}</b><small>الدرجة الكاملة</small></div><div class="stat"><b>${ar(rows.filter(r=>r.t<totalMax()/2).length)}</b><small>دون النصف</small></div></div>
+  v.innerHTML=`<div class="periods">${S.periods.slice().sort((a,b)=>a.from-b.from).map((p,i)=>`<button class="per ${p.id===S.curP?'on':''}" data-p="${esc(p.id)}"><span class="pnum gl" style="--c:${['#2f7fea','#8b5cf6','#16b3a3','#f2a900','#ec4899','#ff8a00'][i%6]}">${ar(i+1)}</span><span><b>${esc(p.n)}</b><small>${p.from?'من '+esc(hijri(kdate(p.from))):'من بداية الفصل'}</small></span></button>`).join('')}</div>
+  <div class="stats"><div class="stat"><b>${ar(Math.round(avg*10)/10)}</b><small>متوسط ${esc(pName(S.curP))} من ${ar(totalMax())}</small></div><div class="stat"><b>${ar(full)}</b><small>الدرجة الكاملة</small></div><div class="stat"><b>${ar(rows.filter(r=>r.t<totalMax()/2).length)}</b><small>دون النصف</small></div></div>
   <div class="card"><h4>كيف تُحسب الدرجة؟</h4><p class="note" style="margin:0">كل فئة تبدأ من «درجة البداية»، ثم تُضاف نقاط السلوكيات المرتبطة بها (مضروبة في «قيمة النقطة») حتى الحد الأعلى. الخانة الذهبية = درجة كتبتها بنفسك وتتقدّم على الحساب التلقائي؛ امسحها ليعود الحساب التلقائي. عدّل الإعدادات من تبويب الإعدادات.</p></div>
   <div class="bar"><button class="btn pri" id="exp">تنزيل كشف الدرجات (Excel)</button><button class="btn" id="cpy">نسخ الكشف</button></div>
-  <div class="scroll"><table><thead><tr><th>م</th><th>الطالب</th>${S.cats.map(cat=>`<th>${esc(cat.n)}<br>(${ar(cat.max)})</th>`).join('')}<th>المجموع<br>(${ar(totalMax())})</th><th>النقاط</th><th>الغياب</th></tr></thead><tbody>
+  <div class="scroll"><table><thead><tr><th>م</th><th>الطالب</th>${S.cats.map(cat=>`<th>${esc(cat.n)}<br>(${ar(cat.max)})</th>`).join('')}<th>المجموع<br>(${ar(totalMax())})</th><th>نقاط الفترة</th><th>غياب الفترة</th></tr></thead><tbody>
   ${rows.map((r,i)=>`<tr><td>${ar(i+1)}</td><td class="n">${esc(r.s.n)}</td>${r.g.map((g,j)=>`<td><input class="gcell ${g.man?'man':''}" inputmode="decimal" data-s="${esc(r.s.id)}" data-c="${esc(S.cats[j].id)}" value="${ar(g.v)}" aria-label="درجة"></td>`).join('')}<td><b style="font-size:17px">${ar(r.t)}</b><div class="barm"><i style="width:${r.t/totalMax()*100}%"></i></div></td><td><span class="pill ${r.pts>0?'p':r.pts<0?'n':'z'}">${sgn(r.pts)}</span></td><td>${ar(r.abs)}</td></tr>`).join('')}
   </tbody></table></div>`;
+  v.querySelectorAll('.per').forEach(b=>b.onclick=()=>{S.curP=b.dataset.p;mark('meta');render()});
   v.querySelectorAll('.gcell').forEach(inp=>{inp.onfocus=()=>inp.select();inp.onchange=()=>{
     const raw=inp.value.replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace('٫','.').trim();const cat=S.cats.find(x=>x.id===inp.dataset.c);const ops=[];
     if(raw===''){setMan(inp.dataset.s,cat.id,null,ops)}else{const n=+raw;if(isNaN(n)){render();return}setMan(inp.dataset.s,cat.id,Math.max(0,Math.min(cat.max,n)),ops)}
     commit(ops,'تعديل درجة '+cat.n,[])}});
-  const csv=()=>{const h=['م','الطالب',...S.cats.map(x=>x.n+' ('+x.max+')'),'المجموع ('+totalMax()+')','النقاط','الغياب'];
+  const csv=()=>{const h=['م','الطالب ('+pName(S.curP)+')',...S.cats.map(x=>x.n+' ('+x.max+')'),'المجموع ('+totalMax()+')','النقاط','الغياب'];
     return '﻿'+[h,...rows.map((r,i)=>[i+1,r.s.n,...r.g.map(g=>g.v),r.t,r.pts,r.abs])].map(a=>a.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n')};
-  $('#exp').onclick=async()=>{const ok=await saveFile('كشف-'+c.name.replace(/[^\u0600-\u06FF\w]+/g,'-')+'.csv',new Blob([csv()],{type:'text/csv'}));if(!ok)showToast('لم يتم التنزيل — استخدم «نسخ الكشف»',false)};
+  $('#exp').onclick=async()=>{const ok=await saveFile('كشف-'+pName(S.curP).replace(/\s+/g,'-')+'-'+c.name.replace(/[^\u0600-\u06FF\w]+/g,'-')+'.csv',new Blob([csv()],{type:'text/csv'}));if(!ok)showToast('لم يتم التنزيل — استخدم «نسخ الكشف»',false)};
   $('#cpy').onclick=()=>navigator.clipboard.writeText(csv().replace('﻿','').replace(/,/g,'\t').replace(/"/g,'')).then(()=>showToast('تم نسخ الكشف — الصقه في Excel',false),()=>showToast('تعذّر النسخ',false));
 }
 function vLog(v,c){
@@ -781,6 +840,10 @@ function vSet(v,c){
   <div class="card"><h4>النسخة الاحتياطية</h4>
    <p class="note" style="margin-top:0">${STANDALONE?'بياناتك محفوظة على هذا الجوال فقط. نزّل نسخة احتياطية كل أسبوع واحفظها، لتستعيدها إن غيّرت الجوال أو مسحت المتصفح.':'نزّل نسخة من كل بياناتك، ويمكنك استعادتها هنا أو في النسخة المستقلة.'}</p>
    <div class="bar"><button class="btn pri" id="bkOut">تنزيل نسخة احتياطية</button><label class="btn" for="bkIn" style="cursor:pointer">استعادة من ملف</label><input type="file" id="bkIn" accept=".json,application/json" hidden></div></div>
+  <div class="card"><h4>الفترات الدراسية</h4>
+   <p class="note" style="margin-top:0">تُحسب درجات كل فترة من تقييماتها فقط. حدّد تاريخ بداية كل فترة.</p>
+   ${S.periods.map((p,i)=>`<div class="row" style="flex-wrap:wrap;margin-bottom:8px"><input class="inp" style="flex:1;min-width:140px" data-per="${i}" data-k="n" value="${esc(p.n)}" aria-label="اسم الفترة"><input class="inp" style="width:170px" type="date" data-per="${i}" data-k="from" value="${p.from?String(p.from).replace(/(\d{4})(\d{2})(\d{2})/,'$1-$2-$3'):''}" aria-label="تاريخ البداية"><span class="note">${p.from?esc(hijri(kdate(p.from))):'من البداية'}</span><button class="btn red" data-perdel="${i}" aria-label="حذف">✕</button></div>`).join('')}
+   <div class="bar"><button class="btn" id="perAdd">+ فترة جديدة</button><button class="btn pri" id="perSave">حفظ الفترات</button></div></div>
   ${c?`<div class="card"><h4>الفصل الحالي</h4>
    <div class="f"><label for="cName">اسم الفصل</label><input id="cName" value="${esc(c.name)}"></div>
    <div class="f"><label for="cSub">المادة</label><input id="cSub" value="${esc(c.subject)}"></div>
@@ -808,6 +871,10 @@ function vSet(v,c){
    <label class="row" style="margin-bottom:8px"><input type="checkbox" id="oSpk" ${S.opt.speak?'checked':''} style="width:22px;height:22px"> اقرأ لي التأكيد بصوت بعد كل أمر (اسم الطالب والتقييم)</label>
    ${sample?`<label class="row"><input type="checkbox" id="oAi" ${S.opt.ai?'checked':''} style="width:22px;height:22px"> استعن بـ Claude لفهم الأوامر المعقدة (مثل: درجة فلان في التقويمات ١٨)</label>`:''}</div>
 `;
+  const readPer=()=>v.querySelectorAll('[data-per]').forEach(inp=>{const p=S.periods[inp.dataset.per];if(!p)return;if(inp.dataset.k==='n')p.n=inp.value;else p.from=inp.value?+inp.value.replace(/-/g,''):0});
+  $('#perSave').onclick=()=>{readPer();mark('meta');render();showToast('تم حفظ الفترات',false)};
+  $('#perAdd').onclick=()=>{readPer();const names=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'];S.periods.push({id:'p'+uid(),n:'الفترة '+(names[S.periods.length]||ar(S.periods.length+1)),from:dkey(new Date())});mark('meta');render()};
+  v.querySelectorAll('[data-perdel]').forEach(b=>b.onclick=()=>{if(S.periods.length<2){showToast('يجب أن تبقى فترة واحدة على الأقل',false);return}readPer();S.periods.splice(+b.dataset.perdel,1);upgrade();mark('meta');render()});
   if(c)$('#cSave').onclick=()=>{c.name=$('#cName').value.trim()||c.name;c.subject=$('#cSub').value.trim();
     const lines=$('#cStu').value.split('\n').map(x=>x.replace(/^[\s\d٠-٩.\-–)]+/,'').trim()).filter(Boolean);
     c.students=lines.map((n,i)=>{const ex=c.students.find(s=>s.n===n)||(c.students[i]&&!lines.includes(c.students[i].n)?c.students[i]:null);return ex?{id:ex.id,n}:{id:'s'+uid(),n}});

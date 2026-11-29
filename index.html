@@ -23,7 +23,7 @@
 --navy:#13294b;--teal:#0f7c80;--gold:#d4a72c;--pos:#11865a;--neg:#d23b33;--warn:#d9822b;--blue:#2f6fd6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,Tahoma,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,Tahoma,sans-serif;overflow-x:clip;padding-bottom:170px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -38,21 +38,22 @@ button{cursor:pointer;border:0;background:none}
 .date{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.12);border-radius:12px;padding:2px}
 .date button{width:40px;height:40px;color:#fff;font-size:20px;border-radius:10px}
 .date span{font-weight:700;font-size:14px;white-space:nowrap;padding:0 4px}
-.cmd{margin:-48px max(4vw,14px) 0;background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(10,30,60,.18);padding:12px;position:sticky;top:8px;z-index:20;border:1px solid var(--line)}
+.cmd{margin:-48px max(4vw,14px) 0;background:var(--card);border-radius:18px;box-shadow:0 8px 24px rgba(10,30,60,.14);padding:10px;position:relative;z-index:20;border:1px solid var(--line)}
 .cmdin{display:flex;gap:8px;align-items:center}
-.cmdin input{flex:1;height:52px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font-size:17px;background:var(--soft)}
+.cmdin input{flex:1;height:48px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font-size:17px;background:var(--soft)}
 .cmdin input:focus{border-color:var(--teal);outline:0}
-.mic{width:58px;height:58px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(15,124,128,.4)}
+.mic{position:fixed;left:16px;bottom:calc(80px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 22px rgba(15,124,128,.45);z-index:45;border:3px solid #fff}
 .mic{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .15s}
-.mic.hold{transform:scale(1.25);background:var(--neg)}
+.mic.hold{transform:scale(1.2);background:var(--neg)}
 .mic.live{background:var(--neg);animation:pulse 1.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(210,59,51,.5)}100%{box-shadow:0 0 0 16px rgba(210,59,51,0)}}
 @media(prefers-reduced-motion:reduce){.mic.live{animation:none}}
 .go{height:52px;padding:0 16px;border-radius:14px;background:var(--navy);color:#fff;font-weight:700}
+.exs{margin-top:6px}.exs summary{font-size:13px;color:var(--mute);cursor:pointer;padding:4px}
 .hint{font-size:13px;color:var(--mute);margin:8px 4px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .hint b{color:var(--ink)}
 .ex{background:var(--soft);border-radius:99px;padding:2px 10px;font-size:13px}
-.heard{display:none;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--navy);color:#fff;font-size:18px;font-weight:700}
+.heard{display:none;position:fixed;inset-inline:12px;bottom:calc(156px + env(safe-area-inset-bottom));margin:auto;max-width:560px;padding:10px 14px;border-radius:14px;background:var(--navy);color:#fff;font-size:18px;font-weight:700;z-index:46;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .heard.show{display:block}
 .mode{font-size:12px;font-weight:700;margin:8px 4px 0;display:flex;align-items:center;gap:6px}
 .mode::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--warn)}
@@ -161,7 +162,7 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
 .dayg{margin-bottom:10px}.dayh{display:flex;justify-content:space-between;align-items:center;padding:6px 4px;font-size:14px;border-bottom:2px solid var(--line);margin-bottom:6px}
 .evw{display:block;font-size:12px;color:var(--mute);font-weight:400}
 .evr{cursor:pointer}.evr.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
-.toast{position:fixed;bottom:92px;inset-inline:12px;margin:auto;max-width:560px;background:var(--navy);color:#fff;border-radius:16px;padding:12px 14px;z-index:60;display:none;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast{position:fixed;bottom:calc(152px + env(safe-area-inset-bottom));inset-inline:12px;margin:auto;max-width:560px;background:var(--navy);color:#fff;border-radius:16px;padding:12px 14px;z-index:60;display:none;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .toast.show{display:flex}
 .toast div{flex:1;font-size:14px;line-height:1.5}
 .toast button{color:var(--gold);font-weight:800;min-height:40px;padding:0 8px}
@@ -219,7 +220,7 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
     <input id="cmd" autocomplete="off" placeholder="قل: فراس عبدالفتاح ممتاز…" aria-label="الأمر">
     <button class="go" type="submit">نفّذ</button>
   </form>
-  <div class="hint" id="hint"><span>جرّب:</span><span class="ex">فراس عبدالفتاح نجمة</span><span class="ex">أحمد وخالد صح</span><span class="ex">فراس ٣ نجمات وسعد عدم حل واجبين</span><span class="ex">الكل حاضر</span><span class="ex">سعد غائب</span><span class="ex">تراجع</span></div>
+  <details class="exs"><summary>أمثلة على الأوامر</summary><div class="hint" id="hint"><span class="ex">فراس عبدالفتاح نجمة</span><span class="ex">أحمد وخالد صح</span><span class="ex">فراس ٣ نجمات وسعد عدم حل واجبين</span><span class="ex">الكل حاضر</span><span class="ex">سعد غائب</span><span class="ex">تراجع</span></div></details>
   <div class="heard" id="heard" aria-live="polite"></div>
   <div class="mode" id="micMode"></div>
   <div class="kbg" id="chromeGuide"><b>لتشغيل زر الميكروفون في التطبيق نفسه</b>
@@ -433,7 +434,10 @@ function parseLocal(text){
     if(!cands.length&&U[i].length>=4&&!FILL.has(U[i])){
       // اسم العائلة وحده: «العائلة نجمة»
       const fam=ST.filter(o=>o.t.length>1&&eqF(U[i],o.t[o.t.length-1]));
-      if(fam.length){best=1;cands=fam.map(o=>o.s)}
+      // لا نقبل العائلة وحدها إذا سبقها اسم أول غير معروف: «تميم المرواني» في فصل ليس فيه تميم
+      const pv=i>0?U[i-1]:null;const lexFirst=pv&&buildLex().some(x=>eqLW(pv,x.t[0]));
+      const blocked=pv&&!used[i-1]&&!FILL.has(pv)&&!/^\d+$/.test(pv)&&!NUMW[pv]&&!lexFirst;
+      if(fam.length&&!blocked){best=1;cands=fam.map(o=>o.s)}
     }
     if(!cands.length)continue;
     for(let j=0;j<best;j++)used[i+j]=true;
@@ -571,7 +575,7 @@ let run=async function(text){
   fromCmd=true;try{for(const p of parts)await runOne(p)}finally{fromCmd=false}
 };
 async function runOne(text){
-  const c=cls();
+  const c=cls();if(!c){confirmOut(false,'لا يوجد فصل. أضف فصلاً أو استعد ملفك من الإعدادات');return}
   const ex=text.match(/^(.*?)\s(?:ما\s?عدا|عدا|إلا|الا|باستثناء)\s(.+)$/);
   if(ex){const r1=parseLocal(ex[1]),r2=parseLocal(ex[2]);
     if((r1.all||r1.rest)&&(r1.att||r1.beh.length)&&r2.students.length){
@@ -580,7 +584,14 @@ async function runOne(text){
       if(r1.att)applyAtt(keep,r1.att);if(r1.beh.length)applyBeh(keep,[...new Set(r1.beh)],r1.count);
       if(r2.att)applyAtt(r2.students,r2.att);if(r2.beh.length)applyBeh(r2.students,[...new Set(r2.beh)],r2.count);
       return}}
-  const r=parseLocal(text);
+  let r=parseLocal(text);
+  // الأسماء ليست في هذا الفصل؟ نبحث في الفصول الأخرى وننتقل تلقائياً
+  if(S.classes.length>1&&(r.unknown.length||!r.students.length)&&!r.all&&!r.rest){
+    const here=S.cur;let best=null;
+    for(const k of S.classes){if(k.id===here)continue;S.cur=k.id;const r2=parseLocal(text);if((r2.students.length+r2.amb.length)>(r.students.length+r.amb.length)&&r2.unknown.length<r.unknown.length+ (r.students.length?0:1)){if(!best||r2.students.length>best.r.students.length)best={id:k.id,r:r2}}}
+    S.cur=here;
+    if(best){S.cur=best.id;mark('meta');r=best.r;render();showToast('انتقلت إلى «'+cls().name+'» لأن الأسماء فيه',false)}
+  }
   const complex=/(درجت|درجه|درجة|من\s*\d|\d+\s*من)/.test(N(text)+' ');
   if(r.undo&&!r.students.length){undo();return}
   if(!complex){const cl=clausesOf(r.items);
@@ -678,7 +689,7 @@ function render(){
   $('#clsChips').innerHTML=S.classes.map(k=>`<button class="chip ${k.id===S.cur?'on':''}" data-c="${esc(k.id)}">${esc(k.name)}</button>`).join('');
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
   const v=$('#view');
-  if(!c){v.innerHTML='<div class="empty">أضف فصلاً من الإعدادات</div>';return}
+  if(!c&&tab!=='set'){v.innerHTML='<div class="empty"><p>لا يوجد فصل بعد.</p><button class="btn pri" id="goSet">اذهب إلى الإعدادات لإضافة فصل أو استعادة ملف</button></div>';$('#goSet').onclick=()=>{tab='set';render()};return}
   ({follow:vFollow,att:vAtt,grades:vGrades,log:vLog,set:vSet})[tab](v,c);
 }
 function vFollow(v,c){
@@ -767,12 +778,15 @@ function vLog(v,c){
 }
 function vSet(v,c){
   v.innerHTML=`
-  <div class="card"><h4>الفصل الحالي</h4>
+  <div class="card"><h4>النسخة الاحتياطية</h4>
+   <p class="note" style="margin-top:0">${STANDALONE?'بياناتك محفوظة على هذا الجوال فقط. نزّل نسخة احتياطية كل أسبوع واحفظها، لتستعيدها إن غيّرت الجوال أو مسحت المتصفح.':'نزّل نسخة من كل بياناتك، ويمكنك استعادتها هنا أو في النسخة المستقلة.'}</p>
+   <div class="bar"><button class="btn pri" id="bkOut">تنزيل نسخة احتياطية</button><label class="btn" for="bkIn" style="cursor:pointer">استعادة من ملف</label><input type="file" id="bkIn" accept=".json,application/json" hidden></div></div>
+  ${c?`<div class="card"><h4>الفصل الحالي</h4>
    <div class="f"><label for="cName">اسم الفصل</label><input id="cName" value="${esc(c.name)}"></div>
    <div class="f"><label for="cSub">المادة</label><input id="cSub" value="${esc(c.subject)}"></div>
    <div class="f"><label for="cStu">أسماء الطلاب — اسم في كل سطر (الصق القائمة من نور أو Excel)</label><textarea id="cStu" rows="8">${esc(c.students.map(s=>s.n).join('\n'))}</textarea>
    <span class="note">تعديل الاسم يحافظ على تقييمات الطالب ما دام في نفس الترتيب.</span></div>
-   <div class="bar"><button class="btn pri" id="cSave">حفظ الفصل</button><button class="btn red" id="cDel">حذف الفصل</button></div></div>
+   <div class="bar"><button class="btn pri" id="cSave">حفظ الفصل</button><button class="btn red" id="cDel">حذف الفصل</button></div></div>`:''}
   <div class="card"><h4>إضافة فصل جديد</h4>
    <div class="f"><label for="nName">اسم الفصل</label><input id="nName" placeholder="الرابع ٢"></div>
    <div class="f"><label for="nSub">المادة</label><input id="nSub" value="الرياضيات"></div>
@@ -793,15 +807,13 @@ function vSet(v,c){
    <label class="row" style="margin-bottom:8px"><input type="checkbox" id="oAuto" ${S.opt.auto?'checked':''} style="width:22px;height:22px"> نفّذ تلقائياً بعد التوقف عن الإملاء بلوحة المفاتيح</label>
    <label class="row" style="margin-bottom:8px"><input type="checkbox" id="oSpk" ${S.opt.speak?'checked':''} style="width:22px;height:22px"> اقرأ لي التأكيد بصوت بعد كل أمر (اسم الطالب والتقييم)</label>
    ${sample?`<label class="row"><input type="checkbox" id="oAi" ${S.opt.ai?'checked':''} style="width:22px;height:22px"> استعن بـ Claude لفهم الأوامر المعقدة (مثل: درجة فلان في التقويمات ١٨)</label>`:''}</div>
-  <div class="card"><h4>النسخة الاحتياطية</h4>
-   <p class="note" style="margin-top:0">${STANDALONE?'بياناتك محفوظة على هذا الجوال فقط. نزّل نسخة احتياطية كل أسبوع واحفظها، لتستعيدها إن غيّرت الجوال أو مسحت المتصفح.':'نزّل نسخة من كل بياناتك، ويمكنك استعادتها هنا أو في النسخة المستقلة.'}</p>
-   <div class="bar"><button class="btn pri" id="bkOut">تنزيل نسخة احتياطية</button><label class="btn" for="bkIn" style="cursor:pointer">استعادة من ملف</label><input type="file" id="bkIn" accept=".json,application/json" hidden></div></div>`;
-  $('#cSave').onclick=()=>{c.name=$('#cName').value.trim()||c.name;c.subject=$('#cSub').value.trim();
+`;
+  if(c)$('#cSave').onclick=()=>{c.name=$('#cName').value.trim()||c.name;c.subject=$('#cSub').value.trim();
     const lines=$('#cStu').value.split('\n').map(x=>x.replace(/^[\s\d٠-٩.\-–)]+/,'').trim()).filter(Boolean);
     c.students=lines.map((n,i)=>{const ex=c.students.find(s=>s.n===n)||(c.students[i]&&!lines.includes(c.students[i].n)?c.students[i]:null);return ex?{id:ex.id,n}:{id:'s'+uid(),n}});
     const seen=new Set();c.students.forEach(s=>{if(seen.has(s.id))s.id='s'+uid();seen.add(s.id)});
     mark('meta');render();showToast('تم حفظ الفصل',false)};
-  $('#cDel').onclick=()=>confirmBox('حذف فصل «'+c.name+'» وكل تقييماته؟ لا يمكن التراجع.',()=>{S.classes=S.classes.filter(k=>k.id!==c.id);evs(c.id).forEach(e=>dirty.add(evChunk(e)));EV[c.id]=[];D[c.id]={att:{},man:{}};mark('cls_'+c.id);S.cur=S.classes[0]&&S.classes[0].id;mark('meta');render()});
+  if(c)$('#cDel').onclick=()=>confirmBox('حذف فصل «'+c.name+'» وكل تقييماته؟ لا يمكن التراجع.',()=>{S.classes=S.classes.filter(k=>k.id!==c.id);evs(c.id).forEach(e=>dirty.add(evChunk(e)));EV[c.id]=[];D[c.id]={att:{},man:{}};mark('cls_'+c.id);S.cur=S.classes[0]&&S.classes[0].id;mark('meta');render()});
   $('#nAdd').onclick=()=>{const n=$('#nName').value.trim();if(!n){showToast('اكتب اسم الفصل',false);return}const id='k'+uid();
     S.classes.push({id,name:n,subject:$('#nSub').value.trim(),students:$('#nStu').value.split('\n').map(x=>x.replace(/^[\s\d٠-٩.\-–)]+/,'').trim()).filter(Boolean).map(x=>({id:'s'+uid(),n:x}))});
     D[id]={att:{},man:{}};EV[id]=[];S.cur=id;mark('meta');mark('cls_'+id);tab='follow';render();showToast('تمت إضافة الفصل',false)};

@@ -318,6 +318,9 @@ const ATTSYN={present:'حاضر، حاضرين، موجود، موجودين، �
 const DEMO=['فراس عبدالفتاح الحربي','أحمد سالم الجهني','خالد محمد العمري','سعد عبدالله المطيري','عبدالرحمن فهد الصاعدي','يوسف ماجد الحربي','أحمد علي الزهراني','تميم أيمن المرواني','مازن خالد العتيبي','ريان تركي الترجمي','بسام عمر الصاعدي','حازم أحمد الرحيلي'];
 
 let S,D={},EV={};
+const COLL=(()=>{try{return new Intl.Collator('ar',{sensitivity:'base',ignorePunctuation:true})}catch(e){return null}})();
+const keyN=n=>String(n).replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim();
+function sortClass(c){c.students.sort((a,b)=>COLL?COLL.compare(keyN(a.n),keyN(b.n)):keyN(a.n).localeCompare(keyN(b.n),'ar'))}
 function applySeeds(){
   if(typeof SEEDS==='undefined')return false;
   S.seeds=S.seeds||[];let ch=false;
@@ -328,6 +331,14 @@ function applySeeds(){
     const id='k'+uid();S.classes.unshift({id,name:sd.name,subject:sd.subject,students:sd.students.map(n=>({id:'s'+uid(),n}))});
     D[id]={att:{},man:{}};EV[id]=[];S.cur=id;S.seeds.push(sd.id);ch=true;
   }
+  // تصحيحات أسماء بطلب المعلم
+  [].forEach(f=>{if(S.seeds.includes(f.id))return;S.classes.forEach(c=>c.students.forEach(st=>{if(st.n===f.from)st.n=f.to}));S.seeds.push(f.id);ch=true});
+  // طالب جديد في الصف الخامس
+  if(!S.seeds.includes('add-abubakr')){const c5=S.classes.find(c=>c.name==='الصف الخامس');S.seeds.push('add-abubakr');ch=true}
+  // الفترة الثانية بدأت الأحد ٢١/٥/١٤٤٨هـ
+  if(!S.seeds.includes('fix-p2-start')){if(!S.periods)upgrade();const p2=S.periods.find(x=>x.id==='p2');if(p2)p2.from=20261101;S.curP='p2';S.seeds.push('fix-p2-start');ch=true}
+  // ترتيب الطلاب هجائياً في كل الفصول
+  if(!S.seeds.includes('sort-alpha')){S.classes.forEach(sortClass);S.seeds.push('sort-alpha');ch=true}
   return ch;
 }
 function freshState(){
@@ -648,7 +659,7 @@ function askMissing(text,r,done){
   $('#sheet').onclick=e=>{const b=e.target.closest('[data-pick],[data-new],[data-close]');if(!b)return;const nmv=($('#newName')||{}).value;closeSheet();
     if(b.dataset.close){done&&done();return}
     let ss;
-    if(b.dataset.new){const nm=nmv||guess;if(!nm.trim())return;const s={id:'s'+uid(),n:nm.trim()};c.students.push(s);mark('meta');ss=[s]}
+    if(b.dataset.new){const nm=nmv||guess;if(!nm.trim())return;const s={id:'s'+uid(),n:nm.trim()};c.students.push(s);sortClass(c);mark('meta');ss=[s]}
     else ss=c.students.filter(s=>s.id===b.dataset.pick);
     fromCmd=true;try{if(r.beh.length)applyBeh(ss,[...new Set(r.beh)],r.count);else if(r.att)applyAtt(ss,r.att)}finally{fromCmd=false}done&&done()};
 }
@@ -879,11 +890,11 @@ function vSet(v,c){
     const lines=$('#cStu').value.split('\n').map(x=>x.replace(/^[\s\d٠-٩.\-–)]+/,'').trim()).filter(Boolean);
     c.students=lines.map((n,i)=>{const ex=c.students.find(s=>s.n===n)||(c.students[i]&&!lines.includes(c.students[i].n)?c.students[i]:null);return ex?{id:ex.id,n}:{id:'s'+uid(),n}});
     const seen=new Set();c.students.forEach(s=>{if(seen.has(s.id))s.id='s'+uid();seen.add(s.id)});
-    mark('meta');render();showToast('تم حفظ الفصل',false)};
+    sortClass(c);mark('meta');render();showToast('تم حفظ الفصل',false)};
   if(c)$('#cDel').onclick=()=>confirmBox('حذف فصل «'+c.name+'» وكل تقييماته؟ لا يمكن التراجع.',()=>{S.classes=S.classes.filter(k=>k.id!==c.id);evs(c.id).forEach(e=>dirty.add(evChunk(e)));EV[c.id]=[];D[c.id]={att:{},man:{}};mark('cls_'+c.id);S.cur=S.classes[0]&&S.classes[0].id;mark('meta');render()});
   $('#nAdd').onclick=()=>{const n=$('#nName').value.trim();if(!n){showToast('اكتب اسم الفصل',false);return}const id='k'+uid();
     S.classes.push({id,name:n,subject:$('#nSub').value.trim(),students:$('#nStu').value.split('\n').map(x=>x.replace(/^[\s\d٠-٩.\-–)]+/,'').trim()).filter(Boolean).map(x=>({id:'s'+uid(),n:x}))});
-    D[id]={att:{},man:{}};EV[id]=[];S.cur=id;mark('meta');mark('cls_'+id);tab='follow';render();showToast('تمت إضافة الفصل',false)};
+    sortClass(S.classes[S.classes.length-1]);D[id]={att:{},man:{}};EV[id]=[];S.cur=id;mark('meta');mark('cls_'+id);tab='follow';render();showToast('تمت إضافة الفصل',false)};
   $('#catSave').onclick=()=>{v.querySelectorAll('[data-cat]').forEach(inp=>{const x=S.cats[inp.dataset.cat];const k=inp.dataset.k;x[k]=k==='n'?inp.value:(+String(inp.value).replace(/[٠-٩]/g,d=>AD.indexOf(d))||0)});mark('meta');render();showToast('تم حفظ الفئات',false)};
   const readB=()=>v.querySelectorAll('[data-b]').forEach(inp=>{const b=S.beh[inp.dataset.b];if(!b)return;const k=inp.dataset.k;b[k]=k==='p'?(+String(inp.value).replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace('٫','.')||0):inp.value});
   $('#bSave').onclick=()=>{readB();mark('meta');render();showToast('تم حفظ التقييمات',false)};

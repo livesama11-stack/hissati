@@ -108,6 +108,50 @@ nav.tabs button:active .ti{transform:scale(.92)}
 .gear:active{transform:rotate(60deg)}
 .gear.on{background:#fff;color:var(--navy)}
 #mic,#micMode,#chromeGuide,#kbGuide{display:none!important}
+/* بطاقة الطالب القابلة للتوسيع */
+.stc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.stc .st{border:0;border-radius:0;background:transparent;cursor:pointer}
+.stc.open{border-color:color-mix(in srgb,var(--teal) 45%,var(--line));box-shadow:0 8px 24px rgba(15,124,128,.12)}
+.stc.sel{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}.stc .st.sel{box-shadow:none}
+.kb{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--mute);flex:none}.kb:active{background:var(--soft)}
+.chev{color:var(--mute);display:grid;place-items:center;flex:none;transition:transform .25s}.stc.open .chev{transform:rotate(180deg);color:var(--teal)}
+.evc{font-size:11.5px;font-weight:700;color:var(--mute);background:var(--soft);border-radius:99px;padding:0 8px}
+.bdg{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin-top:2px}.bdg .md{font-size:15px;line-height:1}.bdg .rl{font-size:11px;font-weight:800;color:#8a6400;background:color-mix(in srgb,var(--gold) 22%,transparent);border-radius:99px;padding:0 8px}
+.stx{border-top:1px dashed var(--line);padding:6px 10px 10px;animation:xin .22s ease-out}
+@keyframes xin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.stx{animation:none}}
+.xg{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start;padding:6px 0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.xgb{touch-action:manipulation}.xgb:active{transform:scale(.94)}
+.xhint{margin:2px 4px 6px}
+.xf{display:flex;gap:6px;border-top:1px solid var(--line);padding-top:8px}
+.xa{flex:1;min-height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-weight:700;font-size:13px;color:var(--navy);background:var(--soft)}
+:root[data-theme=dark] .xa{color:var(--ink)}.xa.pos{color:#fff;background:var(--pos)}
+.nb{font-style:normal;background:var(--teal);color:#fff;border-radius:99px;font-size:11px;padding:0 6px}
+.btn.shr{background:linear-gradient(135deg,var(--teal),var(--navy));color:#fff;border:0}
+/* قائمة النقاط الثلاث */
+.mhead .nm h3{font-size:18px}
+.msec{margin:16px 4px 6px;font-size:14px;color:var(--navy);display:flex;align-items:center;gap:6px}.msec::before{content:"";width:4px;height:16px;border-radius:4px;background:var(--blue)}
+:root[data-theme=dark] .msec{color:var(--ink)}
+.mgrp{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;text-align:start;border-bottom:1px solid var(--line)}.mrow:last-child{border-bottom:0}.mrow:active{background:var(--soft)}
+.mrow .nm{display:flex;flex-direction:column}.mrow b{font-size:15px}.mrow small{font-size:12px;color:var(--mute)}.mrow.red b{color:var(--neg)}
+.mic2{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent)}.mic2 svg{width:22px;height:22px}
+.mch{color:var(--mute);opacity:.6;display:grid}
+.medg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.medb{border:1.5px solid var(--line);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card)}.medb .mde{font-size:32px;line-height:1.1;filter:grayscale(.85);opacity:.6;transition:.2s}.medb b{font-size:13px}
+.medb.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card))}.medb.on .mde{filter:none;opacity:1;transform:scale(1.08)}
+.rlb.on{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+/* قائمة التواريخ والمحذوفات */
+.dtic .ic{width:46px;height:46px}
+.dlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.drow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;text-align:start;width:100%}
+.drow .nm{display:flex;flex-direction:column}.drow small{color:var(--mute);font-size:12px}
+.dn{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.drow .pos{color:var(--pos)}.drow .neg{color:var(--neg)}
+.dbin{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--neg);background:color-mix(in srgb,var(--neg) 10%,transparent);flex:none}.dbin:active{transform:scale(.92)}
+/* إخراج PDF */
+.pdfwait{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 0}.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--soft);border-top-color:var(--teal);animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.pdfacts{display:flex;flex-direction:column;gap:8px;margin-top:14px}.pdfacts .btn{justify-content:center;min-height:50px;font-size:15px}
+
 .hrow2{gap:8px;align-items:center}.hrow2 .chips{flex:1;min-width:0}.hrow2 #hdrRand{margin-top:10px}
 .sheet-bg{position:fixed;inset:0;background:rgba(5,15,30,.5);z-index:50;display:none;align-items:flex-end;justify-content:center}
 .sheet-bg.show{display:flex}
@@ -837,23 +881,16 @@ function vFollow(v,c){
   v.innerHTML=`<div class="bar"><input class="search" id="q" placeholder="ابحث عن طالب…" value="${esc(q)}">
    <button class="btn ${multi?'nav':''}" id="multi">${multi?'إلغاء التحديد':'تحديد متعدد'}</button>
    ${multi?`<button class="btn pri" id="multiGo">تقييم المحدَّدين (${ar(selected.size)})</button><button class="btn" id="selAll">تحديد الكل</button>`:''}
-   <button class="btn" id="rand"><svg width="18" height="18"><use href="#i-dice"/></svg>اختيار عشوائي</button></div>
-  <div class="list">${list.map(s=>{
-    const i=c.students.indexOf(s);const today=evs(c.id).filter(e=>e.s===s.id&&e.d===day);
-    const tp=today.reduce((a,e)=>a+e.p,0);const tot=total(c.id,s.id);
-    return `<button class="st ${selected.has(s.id)?'sel':''}" data-s="${esc(s.id)}" id="st-${esc(s.id)}">
-     ${multi?'<span class="ck"><svg width="14" height="14"><use href="#i-check"/></svg></span>':`<span class="num">${ar(i+1)}</span>`}
-     <span class="av" style="background:${AVC[i%AVC.length]}">${esc(initials(s.n))}</span>
-     <span class="nm"><b>${esc(s.n)}</b><span class="today">${groups(evs(c.id).filter(e=>e.s===s.id&&inP(e))).map(g=>gIcon(g,false)).join('')}${A[s.id]?`<span class="att a-${A[s.id]}">${ATT[A[s.id]]}</span>`:''}</span></span>
-     <span class="gr"><span class="pill ${tp>0?'p':tp<0?'n':'z'}">${tp?sgn(tp):'٠'}</span><span class="grade">${frac(tot,totalMax())}</span></span></button>`}).join('')||'<div class="empty">لا يوجد طلاب</div>'}</div>`;
+   <button class="btn" id="rand"><svg width="18" height="18"><use href="#i-dice"/></svg>اختيار عشوائي</button><button class="btn shr" id="shareAll">${SVGI.share} مشاركة التقييمات PDF</button></div>
+  <div class="list">${list.map(s=>stuCardHTML(c,s,A)).join('')||'<div class="empty">لا يوجد طلاب</div>'}</div>`;
   $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
   $('#multi').onclick=()=>{multi=!multi;selected.clear();render()};
   if(multi){$('#multiGo').onclick=()=>{if(selected.size)openBeh(c.students.filter(s=>selected.has(s.id)))};$('#selAll').onclick=()=>{c.students.forEach(s=>selected.add(s.id));render()}}
   $('#rand').onclick=()=>openPicker(c,'pick');
-  v.querySelectorAll('.st').forEach(b=>b.onclick=()=>{const s=c.students.find(x=>x.id===b.dataset.s);if(multi){selected.has(s.id)?selected.delete(s.id):selected.add(s.id);render()}else openBeh([s])});
+  bindFollowList(v,c);$('#shareAll').onclick=()=>openShareAll(c);
 }
 function openBeh(ss,pre){
-  const c=cls();const one=ss.length===1?ss[0]:null;
+  const c=cls();const one=ss.length===1?ss[0]:null;BEH_ONE=one;
   const P=S.beh.filter(b=>b.p>=0),Ng=S.beh.filter(b=>b.p<0);
   const btn=b=>`<button class="bh" data-b="${esc(b.id)}">${icon(b)}<span>${esc(b.n)}</span><em style="color:${b.p>=0?'var(--pos)':'var(--neg)'}">${sgn(b.p)}</em></button>`;
   let extra='';
@@ -866,7 +903,7 @@ function openBeh(ss,pre){
     ${studentSummaryHTML(c,one)}`;
   }
   openSheet(`<div class="grab"></div><div class="row">${pre?`<span class="note">${esc(pre)}</span>`:''}<h3 class="nm">${one?esc(one.n):'تقييم '+ar(ss.length)+' طلاب'}</h3><button class="btn" data-close>إغلاق</button></div>
-  ${one?`<p class="note" style="margin:10px 0 0">علامات ${esc(pName(S.curP))} — الرقم فوق الأيقونة = عدد المرات</p><div class="strip">${groups(evs(c.id).filter(e=>e.s===one.id&&inP(e))).map(g=>`<button class="sb2" data-grp="${esc(g.b)}" aria-label="${esc(beh(g.b).n)}">${gIcon(g,true)}</button>`).join('')||'<span class="note">لا توجد علامات في هذه الفترة</span>'}</div><div class="evinfo" id="evInfo">اضغط أي علامة لترى تواريخ إضافتها</div>`:''}
+  ${one?`<p class="note" style="margin:10px 0 0">علامات ${esc(pName(S.curP))} — الرقم فوق الأيقونة = عدد المرات</p><div class="strip">${groups(evs(c.id).filter(e=>e.s===one.id&&inP(e))).map(g=>`<button class="sb2" data-grp="${esc(g.b)}" aria-label="${esc(beh(g.b).n)}">${gIcon(g,true)}</button>`).join('')||'<span class="note">لا توجد علامات في هذه الفترة</span>'}</div><div class="evinfo" id="evInfo">اضغط أي علامة لترى تواريخها — أو اضغط مطوّلاً لتحذف منها</div>`:''}
   <div class="cols"><div><div class="colh" style="background:var(--pos)">إيجابي</div>${P.map(btn).join('')}</div><div><div class="colh" style="background:var(--neg)">سلبي</div>${Ng.map(btn).join('')}</div></div>${extra}`);
   $('#sheet').onclick=e=>{
     const t=e.target.closest('[data-b],[data-a],[data-del],[data-close],[data-ev],[data-copysum],[data-grp]');if(!t)return;
@@ -949,6 +986,9 @@ function vLog(v,c){
 }
 function vSet(v,c){
   v.innerHTML=`
+  <div class="card"><h4>بيانات التقارير</h4><p class="note" style="margin-top:0">تظهر في تقارير PDF والشهادات والإشعارات.</p>
+   <div class="f"><label>اسم المعلم</label><input id="tName" value="${esc(tchr())}"></div><div class="f"><label>اسم المدرسة</label><input id="tSch" value="${esc(schl())}"></div>
+   <div class="bar"><button class="btn pri" id="tSave">حفظ</button><button class="btn" id="tTrash">${SVGI.bin} المحذوفات</button></div></div>
   <div class="card"><h4>النسخة الاحتياطية</h4>
    <p class="note" style="margin-top:0">${STANDALONE?'بياناتك محفوظة على هذا الجوال فقط. نزّل نسخة احتياطية كل أسبوع واحفظها، لتستعيدها إن غيّرت الجوال أو مسحت المتصفح.':'نزّل نسخة من كل بياناتك، ويمكنك استعادتها هنا أو في النسخة المستقلة.'}</p>
    <div class="bar"><button class="btn pri" id="bkOut">تنزيل نسخة احتياطية</button><label class="btn" for="bkIn" style="cursor:pointer">استعادة من ملف</label><input type="file" id="bkIn" accept=".json,application/json" hidden></div></div>
@@ -984,12 +1024,14 @@ function vSet(v,c){
    ${sample?`<label class="row"><input type="checkbox" id="oAi" ${S.opt.ai?'checked':''} style="width:22px;height:22px"> استعن بـ Claude لفهم الأوامر المعقدة (مثل: درجة فلان في التقويمات ١٨)</label>`:''}</div>
 `;
   const readPer=()=>v.querySelectorAll('[data-per]').forEach(inp=>{const p=S.periods[inp.dataset.per];if(!p)return;if(inp.dataset.k==='n')p.n=inp.value;else p.from=inp.value?+inp.value.replace(/-/g,''):0});
+  $('#tSave').onclick=()=>{S.opt=S.opt||{};S.opt.teacher=$('#tName').value.trim();S.opt.school=$('#tSch').value.trim();mark('meta');showToast('تم الحفظ',false)};
+  $('#tTrash').onclick=()=>{if(c)openTrash(c)};
   $('#perSave').onclick=()=>{readPer();mark('meta');render();showToast('تم حفظ الفترات',false)};
   $('#perAdd').onclick=()=>{readPer();const names=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'];S.periods.push({id:'p'+uid(),n:'الفترة '+(names[S.periods.length]||ar(S.periods.length+1)),from:dkey(new Date())});mark('meta');render()};
   v.querySelectorAll('[data-perdel]').forEach(b=>b.onclick=()=>{if(S.periods.length<2){showToast('يجب أن تبقى فترة واحدة على الأقل',false);return}readPer();S.periods.splice(+b.dataset.perdel,1);upgrade();mark('meta');render()});
   if(c)$('#cSave').onclick=()=>{c.name=$('#cName').value.trim()||c.name;c.subject=$('#cSub').value.trim();
     const lines=$('#cStu').value.split('\n').map(x=>x.replace(/^[\s\d٠-٩.\-–)]+/,'').trim()).filter(Boolean);
-    c.students=lines.map((n,i)=>{const ex=c.students.find(s=>s.n===n)||(c.students[i]&&!lines.includes(c.students[i].n)?c.students[i]:null);return ex?{id:ex.id,n}:{id:'s'+uid(),n}});
+    c.students=lines.map((n,i)=>{const ex=c.students.find(s=>s.n===n)||(c.students[i]&&!lines.includes(c.students[i].n)?c.students[i]:null);return ex?{...ex,n}:{id:'s'+uid(),n}});
     const seen=new Set();c.students.forEach(s=>{if(seen.has(s.id))s.id='s'+uid();seen.add(s.id)});
     sortClass(c);mark('meta');render();showToast('تم حفظ الفصل',false)};
   if(c)$('#cDel').onclick=()=>confirmBox('حذف فصل «'+c.name+'» وكل تقييماته؟ لا يمكن التراجع.',()=>{S.classes=S.classes.filter(k=>k.id!==c.id);evs(c.id).forEach(e=>dirty.add(evChunk(e)));EV[c.id]=[];D[c.id]={att:{},man:{}};mark('cls_'+c.id);S.cur=S.classes[0]&&S.classes[0].id;mark('meta');render()});
@@ -1032,6 +1074,7 @@ $('#conf').onclick=()=>$('#conf').classList.remove('show');
 function openSheet(h){$('#sheet').onclick=null;$('#sheet').innerHTML=h;$('#sheetBg').classList.add('show')}
 function closeSheet(){$('#sheetBg').classList.remove('show');$('#sheet').onclick=null}
 $('#sheetBg').onclick=e=>{if(e.target.id==='sheetBg')closeSheet()};
+let BEH_ONE=null;setTimeout(()=>bindLongPress($('#sheet'),'.sb2[data-grp]',t=>{if(BEH_ONE)openDates(cls(),BEH_ONE,t.dataset.grp)}),0);
 function confirmBox(msg,yes){openSheet(`<div class="grab"></div><h3>${esc(msg)}</h3><div class="bar" style="margin-top:14px"><button class="btn red" id="yes">نعم، تأكيد</button><button class="btn" id="no">إلغاء</button></div>`);$('#yes').onclick=()=>{closeSheet();yes()};$('#no').onclick=closeSheet}
 let toastT;
 function showToast(msg,canUndo){$('#toastMsg').textContent=msg;$('#toastUndo').style.display=canUndo?'':'none';$('#toast').classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('show'),4200)}
@@ -1127,6 +1170,367 @@ setMode('…يتحقق من الميكروفون',false);
   try{sample=await CU('sample')}catch(e){sample=null}
 })();
 
+
+/* ============ مزايا الطالب: التوسيع، القائمة، الحذف، المشاركة PDF ============ */
+const TEACHER0='',SCHOOL0='';
+const tchr=()=>(S.opt&&S.opt.teacher!=null?S.opt.teacher:TEACHER0);
+const schl=()=>(S.opt&&S.opt.school!=null?S.opt.school:SCHOOL0);
+const EXP=new Set();
+const MEDALS=[{id:'m1',n:'نجم الحصة',e:'⭐'},{id:'m2',n:'المتفوّق',e:'🏆'},{id:'m3',n:'المبدع',e:'💡'},{id:'m4',n:'المنضبط',e:'🛡️'},{id:'m5',n:'المتعاون',e:'🤝'},{id:'m6',n:'القارئ المتميّز',e:'📚'}];
+const ROLES=[{id:'r1',n:'قائد الفصل',e:'👑'},{id:'r2',n:'نائب القائد',e:'🎖️'},{id:'r3',n:'مسؤول النظافة',e:'🧹'},{id:'r4',n:'مسؤول الأدوات',e:'🧰'},{id:'r5',n:'مسؤول الحضور',e:'📋'},{id:'r6',n:'مسؤول السبورة',e:'🖊️'}];
+const SVGI={
+ dots:'<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="2.2" fill="currentColor"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><circle cx="19" cy="12" r="2.2" fill="currentColor"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ share:'<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ note:'<svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 3h10l4 4v14H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h8M8 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11v6M14 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ bin:'<svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ back:'<svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ medal:'<svg viewBox="0 0 24 24"><path d="M7 2h4l2 5H9zM13 2h4l-2 5h-4z" fill="currentColor" opacity=".55"/><circle cx="12" cy="15" r="6.5" fill="currentColor"/><path d="M12 11.6l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="#fff"/></svg>',
+ cert:'<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2" fill="currentColor"/><path d="M6 8h8M6 11h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="15" r="3.4" fill="#fff"/><circle cx="17" cy="15" r="2" fill="currentColor"/><path d="M15.4 17.6l-.8 3.6 2.4-1.2 2.4 1.2-.8-3.6" fill="currentColor"/></svg>',
+ role:'<svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4" fill="currentColor"/><path d="M2.5 20c.6-4 3.6-6.2 7.5-6.2 1.3 0 2.5.2 3.5.7" fill="currentColor"/><path d="M18 12.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="currentColor"/></svg>',
+ file:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="currentColor"/><circle cx="8.5" cy="10" r="2.2" fill="#fff"/><path d="M5.2 16.2c.5-2 1.8-3 3.3-3s2.8 1 3.3 3M14 9h4.5M14 12.5h4.5M14 16h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>',
+ print:'<svg viewBox="0 0 24 24"><path d="M7 3h10v5H7z" fill="currentColor" opacity=".6"/><rect x="2.5" y="8" width="19" height="9" rx="2.5" fill="currentColor"/><rect x="7" y="13" width="10" height="8" rx="1" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg>',
+ pdf:'<svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5z" fill="currentColor"/><path d="M15 2v5h5" fill="#fff" opacity=".5"/><path d="M8.5 13.5h7M12 10v7m0 0l-3-3m3 3l3-3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ wa:'<svg viewBox="0 0 24 24"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.5 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5z" fill="currentColor"/><path d="M8.6 7.4c.3-.6.6-.6.9-.6h.6c.2 0 .5 0 .7.6l.9 2.1c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .7.4.7 1 1.5 1.7 2.1.8.7 1.6 1.1 2.1 1.3.3.1.5.1.7-.1l.8-1c.2-.3.5-.3.8-.2l2 1c.3.1.5.3.5.5 0 .6-.2 1.5-.9 2-.7.6-1.8.8-3 .4-1.5-.4-3-1.3-4.3-2.6-1.4-1.4-2.4-3-2.7-4.4-.3-1.1-.1-1.9.4-2.6z" fill="#fff"/></svg>',
+ warn:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><path d="M12 7v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.6" fill="#fff"/></svg>',
+ refer:'<svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5z" fill="currentColor"/><circle cx="12" cy="11" r="2.6" fill="#fff"/><path d="M7.8 18.2c.6-2.3 2.2-3.5 4.2-3.5s3.6 1.2 4.2 3.5" fill="#fff"/></svg>',
+ move:'<svg viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ del:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M6 7l1 14h10l1-14z" fill="currentColor"/><path d="M10 11v6M14 11v6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ list:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><path d="M7.5 8h9M7.5 12h9M7.5 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const stuBadges=s=>{const m=(s.md||[]).map(id=>MEDALS.find(x=>x.id===id)).filter(Boolean);const r=ROLES.find(x=>x.id===s.role);
+  return (m.length||r)?`<span class="bdg">${r?`<span class="rl">${r.e} ${esc(r.n)}</span>`:''}${m.map(x=>`<span class="md" title="${esc(x.n)}">${x.e}</span>`).join('')}</span>`:''};
+const trashOf=cid=>{const d=dat(cid);return d.trash||(d.trash=[])};
+const notesOf=(cid,sid)=>{const d=dat(cid);d.notes=d.notes||{};return d.notes[sid]||(d.notes[sid]=[])};
+const nPlural=n=>n===1?'مرة واحدة':n===2?'مرتان':ar(n)+(n<=10?' مرات':' مرة');
+
+/* ---- بطاقة الطالب في المتابعة ---- */
+function stuCardHTML(c,s,A){
+  const i=c.students.indexOf(s);const today=evs(c.id).filter(e=>e.s===s.id&&e.d===day);
+  const tp=today.reduce((a,e)=>a+e.p,0);const tot=total(c.id,s.id);const open=EXP.has(s.id)&&!multi;
+  const G=groups(evs(c.id).filter(e=>e.s===s.id&&inP(e)));const cnt=G.reduce((a,g)=>a+g.n,0);
+  return `<div class="stc ${open?'open':''} ${selected.has(s.id)?'sel':''}" data-sc="${esc(s.id)}">
+   <div class="st ${selected.has(s.id)?'sel':''}" data-s="${esc(s.id)}" id="st-${esc(s.id)}" role="button" tabindex="0" aria-expanded="${open}">
+    ${multi?'<span class="ck"><svg width="14" height="14"><use href="#i-check"/></svg></span>':`<span class="num">${ar(i+1)}</span>`}
+    <span class="av" style="background:${AVC[i%AVC.length]}">${esc(initials(s.n))}</span>
+    <span class="nm"><b>${esc(s.n)}</b>${stuBadges(s)}<span class="today">${A[s.id]?`<span class="att a-${A[s.id]}">${ATT[A[s.id]]}</span>`:''}${!open&&cnt?`<span class="evc">${ar(cnt)} تقييم</span>`:''}</span></span>
+    <span class="gr"><span class="pill ${tp>0?'p':tp<0?'n':'z'}">${tp?sgn(tp):'٠'}</span><span class="grade">${frac(tot,totalMax())}</span></span>
+    ${multi?'':`<button type="button" class="kb" data-more="${esc(s.id)}" aria-label="خيارات الطالب">${SVGI.dots}</button><span class="chev">${SVGI.chev}</span>`}
+   </div>
+   ${open?`<div class="stx"><div class="xg">${G.map(g=>`<button type="button" class="sb2 xgb" data-xg="${esc(g.b)}" data-xs="${esc(s.id)}" aria-label="${esc(beh(g.b).n)}">${gIcon(g,true)}</button>`).join('')||'<span class="note" style="padding:8px">لا توجد تقييمات في هذه الفترة</span>'}</div>
+    ${G.length?'<p class="note xhint">اضغط مطوّلاً على أي تقييم لترى تواريخه وتحذف منه</p>':''}
+    <div class="xf"><button type="button" class="xa pos" data-xadd="${esc(s.id)}">${SVGI.plus}إضافة تقييم</button><button type="button" class="xa" data-xnote="${esc(s.id)}">${SVGI.note}ملاحظة${notesOf(c.id,s.id).length?` <i class="nb">${ar(notesOf(c.id,s.id).length)}</i>`:''}</button><button type="button" class="xa" data-xshare="${esc(s.id)}">${SVGI.share}مشاركة</button></div></div>`:''}
+  </div>`;
+}
+function bindLongPress(root,sel,fn){
+  let tm=null,fired=false,sx=0,sy=0;
+  root.addEventListener('pointerdown',e=>{const t=e.target.closest(sel);if(!t)return;fired=false;sx=e.clientX;sy=e.clientY;clearTimeout(tm);tm=setTimeout(()=>{fired=true;try{navigator.vibrate&&navigator.vibrate(25)}catch(_){}fn(t)},480)});
+  const cancel=()=>clearTimeout(tm);
+  root.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>12)cancel()});
+  root.addEventListener('pointerup',cancel);root.addEventListener('pointercancel',cancel);
+  root.addEventListener('contextmenu',e=>{if(e.target.closest(sel))e.preventDefault()});
+  root.addEventListener('click',e=>{if(fired&&e.target.closest(sel)){e.stopPropagation();e.preventDefault();fired=false}},true);
+}
+function bindFollowList(v,c){
+  const L=v.querySelector('.list');if(!L)return;
+  const S_=id=>c.students.find(x=>x.id===id);
+  bindLongPress(L,'[data-xg]',t=>openDates(c,S_(t.dataset.xs),t.dataset.xg));
+  L.onclick=e=>{
+    const t=e.target.closest('[data-more],[data-xg],[data-xadd],[data-xnote],[data-xshare],.st');if(!t)return;
+    if(t.dataset.more){e.stopPropagation();openMore(c,S_(t.dataset.more));return}
+    if(t.dataset.xg){openDates(c,S_(t.dataset.xs),t.dataset.xg);return}
+    if(t.dataset.xadd){openBeh([S_(t.dataset.xadd)]);return}
+    if(t.dataset.xnote){openNote(c,S_(t.dataset.xnote));return}
+    if(t.dataset.xshare){shareStudentPdf(c,S_(t.dataset.xshare));return}
+    const s=S_(t.dataset.s);if(!s)return;
+    if(multi){selected.has(s.id)?selected.delete(s.id):selected.add(s.id);render();return}
+    EXP.has(s.id)?EXP.delete(s.id):EXP.add(s.id);
+    const box=t.closest('.stc');const A=dat(c.id).att[day]||{};
+    const tmp=document.createElement('div');tmp.innerHTML=stuCardHTML(c,s,A);box.replaceWith(tmp.firstElementChild);
+  };
+}
+
+/* ---- تواريخ التقييم والحذف ---- */
+function openDates(c,s,bid){
+  if(!s)return;const b=beh(bid);if(!b)return;
+  const list=evs(c.id).filter(x=>x.s===s.id&&x.b===bid&&inP(x)).sort((x,y)=>y.d-x.d||y.t-x.t);
+  const tr=trashOf(c.id).length;
+  openSheet(`<div class="grab"></div>
+   <div class="row"><span class="dtic">${icon(b)}</span><div class="nm"><h3>${esc(b.n)}</h3><span class="note">${esc(s.n)} — ${nPlural(list.length)}، مجموعها ${sgn(list.reduce((a,x)=>a+x.p,0))}</span></div><button class="btn" data-close>إغلاق</button></div>
+   <div class="dlist">${list.map((x,k)=>`<div class="drow"><span class="dn">${ar(list.length-k)}</span><span class="nm"><b>${esc(hijri(kdate(x.d),true))}</b><small>${esc(when(x).split(' — ').slice(1).join(' — '))}</small></span><b class="${x.p<0?'neg':'pos'}">${sgn(x.p)}</b><button class="dbin" data-delev="${esc(x.i)}" aria-label="حذف">${SVGI.trash}</button></div>`).join('')||'<p class="note">لا يوجد</p>'}</div>
+   <div class="bar" style="margin-top:12px"><button class="btn" data-trash>${SVGI.bin} المحذوفات${tr?` (${ar(tr)})`:''}</button></div>`);
+  $('#sheet').onclick=e=>{const t=e.target.closest('[data-close],[data-delev],[data-trash]');if(!t)return;
+    if(t.dataset.close!=null){closeSheet();return}
+    if(t.dataset.trash!=null){openTrash(c);return}
+    if(t.dataset.delev){delEvent(c,t.dataset.delev);render();const left=evs(c.id).some(x=>x.s===s.id&&x.b===bid&&inP(x));if(left)openDates(c,s,bid);else closeSheet();showToast('حُذف التقييم ونُقل إلى المحذوفات',false)}};
+}
+function delEvent(c,id){const a=evs(c.id);const ix=a.findIndex(x=>x.i===id);if(ix<0)return;const ev=a[ix];a.splice(ix,1);markEv(ev);
+  trashOf(c.id).unshift({k:'ev',e:{i:ev.i,s:ev.s,b:ev.b,p:ev.p,d:ev.d,t:ev.t,g:ev.g},at:Date.now()});trimTrash(c.id);mark('cls_'+c.id)}
+function trimTrash(cid){const t=trashOf(cid);if(t.length>300)t.length=300}
+function openTrash(c){
+  const T=trashOf(c.id);const nm=sid=>{const s=c.students.find(x=>x.id===sid);return s?s.n:'طالب محذوف'};
+  openSheet(`<div class="grab"></div><div class="row"><h3 class="nm">المحذوفات — ${esc(c.name)}</h3><button class="btn" data-close>إغلاق</button></div>
+   <p class="note">يمكنك استرجاع أي تقييم أو طالب حذفته.</p>
+   <div class="dlist">${T.map((x,k)=>x.k==='ev'?(()=>{const b=beh(x.e.b);return `<div class="drow">${b?icon(b,'mini'):''}<span class="nm"><b>${esc(nm(x.e.s))}</b><small>${esc(b?b.n:'')} (${sgn(x.e.p)}) — ${esc(hijri(kdate(x.e.d)))}</small></span><button class="btn" data-rest="${k}">استرجاع</button></div>`})()
+     :`<div class="drow"><span class="av" style="width:30px;height:30px;font-size:12px;background:var(--mute)">${esc(initials(x.s.n))}</span><span class="nm"><b>${esc(x.s.n)}</b><small>طالب محذوف مع ${ar(x.e.length)} تقييم</small></span><button class="btn" data-rest="${k}">استرجاع</button></div>`).join('')||'<p class="note">لا توجد محذوفات</p>'}</div>
+   ${T.length?'<div class="bar" style="margin-top:12px"><button class="btn red" data-empty>إفراغ المحذوفات نهائياً</button></div>':''}`);
+  $('#sheet').onclick=e=>{const t=e.target.closest('[data-close],[data-rest],[data-empty]');if(!t)return;
+    if(t.dataset.close!=null){closeSheet();return}
+    if(t.dataset.empty!=null){confirmBox('حذف المحذوفات نهائياً؟',()=>{dat(c.id).trash=[];mark('cls_'+c.id);closeSheet();showToast('أُفرغت المحذوفات',false)});return}
+    const x=T[+t.dataset.rest];if(!x)return;T.splice(+t.dataset.rest,1);
+    if(x.k==='ev'){const e2={...x.e,c:c.id};evs(c.id).push(e2);markEv(e2)}
+    else{c.students.push(x.s);sortClass(c);x.e.forEach(o=>{const e2={...o,c:c.id};evs(c.id).push(e2);markEv(e2)});mark('meta')}
+    mark('cls_'+c.id);render();openTrash(c);showToast('تم الاسترجاع',false)};
+}
+
+/* ---- قائمة النقاط الثلاث ---- */
+function moreRow(k,ic,col,t,sub,red){return `<button class="mrow ${red?'red':''}" data-m="${k}"><span class="mic2" style="--mc:${col}">${SVGI[ic]}</span><span class="nm"><b>${t}</b><small>${sub}</small></span><span class="mch">${SVGI.back}</span></button>`}
+function openMore(c,s){
+  if(!s)return;const i=c.students.indexOf(s);const tot=total(c.id,s.id);
+  openSheet(`<div class="grab"></div>
+  <div class="row mhead"><span class="av" style="background:${AVC[i%AVC.length]};width:48px;height:48px">${esc(initials(s.n))}</span><div class="nm"><h3>${esc(s.n)}</h3><span class="note">${esc(c.name)} — ${frac(tot,totalMax())} — ${esc(pName(S.curP))}</span></div><button class="btn" data-close aria-label="إغلاق">✕</button></div>
+  <h4 class="msec">التكريم والتحفيز</h4><div class="mgrp">
+   ${moreRow('medal','medal','#e8a400','منح وسام','ستة أوسمة — تظهر على بطاقة الطالب')}
+   ${moreRow('cert','cert','#f07a1a','شهادة تميّز','شهادة شكر وتقدير للطالب — PDF')}
+   ${moreRow('role','role','#2f7fea','دور في الفصل','قائد، نائب، مسؤول نظافة… دور واحد لكل طالب')}</div>
+  <h4 class="msec">ملف الطالب</h4><div class="mgrp">
+   ${moreRow('prof','file','#16a34a','ملف الطالب','البيانات والملاحظات وسجل التقييمات')}
+   ${moreRow('rep','print','#2f6fd6','تقرير الطالب','تقرير شامل PDF — فتح أو مشاركة')}
+   ${moreRow('evals','list','#0f7c80','تقييمات الطالب','كل التقييمات بتواريخها مع الحذف')}</div>
+  <h4 class="msec">التواصل والإجراءات</h4><div class="mgrp">
+   ${moreRow('wa','wa','#22b14c','مراسلة ولي الأمر','فتح محادثة واتساب مع ملخص التقييم')}
+   ${moreRow('sendrep','pdf','#0d8f6f','إرسال التقرير لولي الأمر','تقرير محدّث PDF — مشاركة مباشرة')}
+   ${moreRow('weak','warn','#d23b33','إشعار ضعف دراسي','خطاب رسمي لولي الأمر — PDF')}
+   ${moreRow('refer','refer','#64748b','إحالة إدارية','رفع حالة الطالب إلى الوكيل أو الموجّه — PDF')}
+   ${moreRow('move','move','#8b5cf6','نقل إلى فصل آخر','نقل الطالب مع تقييماته')}</div>
+  <div class="mgrp" style="margin-top:12px">${moreRow('del','del','#d23b33','حذف الطالب','ينتقل إلى المحذوفات (يمكن الاسترجاع)',true)}</div>`);
+  $('#sheet').onclick=e=>{const t=e.target.closest('[data-close],[data-m]');if(!t)return;if(t.dataset.close!=null){closeSheet();return}
+    ({medal:()=>openMedals(c,s),cert:()=>openCert(c,s),role:()=>openRole(c,s),prof:()=>openProfile(c,s),rep:()=>shareStudentPdf(c,s),evals:()=>openEvals(c,s),
+      wa:()=>openWa(c,s),sendrep:()=>shareStudentPdf(c,s,true),weak:()=>openWeak(c,s),refer:()=>openRefer(c,s),move:()=>openMove(c,s),del:()=>delStudent(c,s)})[t.dataset.m]()};
+}
+const backBtn=`<button class="btn" data-back>${SVGI.back.replace('M15 6l-6 6 6 6','M9 6l6 6-6 6')} رجوع</button>`;
+function subSheet(c,s,title,body,on){
+  openSheet(`<div class="grab"></div><div class="row"><h3 class="nm">${title}</h3>${backBtn}</div><p class="note" style="margin:2px 0 10px">${esc(s.n)}</p>${body}`);
+  $('#sheet').onclick=e=>{if(e.target.closest('[data-back]')){openMore(c,s);return}on&&on(e)};
+}
+function openMedals(c,s){
+  const draw=()=>subSheet(c,s,'منح وسام',`<div class="medg">${MEDALS.map(m=>`<button class="medb ${(s.md||[]).includes(m.id)?'on':''}" data-md="${m.id}"><span class="mde">${m.e}</span><b>${m.n}</b></button>`).join('')}</div><p class="note">اضغط الوسام لمنحه أو سحبه. تظهر الأوسمة بجانب اسم الطالب وفي تقريره.</p>`,
+   e=>{const t=e.target.closest('[data-md]');if(!t)return;s.md=s.md||[];const k=s.md.indexOf(t.dataset.md);if(k<0){s.md.push(t.dataset.md);showToast('مُنح وسام «'+MEDALS.find(m=>m.id===t.dataset.md).n+'»',false)}else s.md.splice(k,1);mark('meta');render();draw()});draw();
+}
+function openRole(c,s){
+  const draw=()=>subSheet(c,s,'دور في الفصل',`<div class="dlist">${ROLES.map(r=>{const h=c.students.find(x=>x.role===r.id);return `<button class="drow rlb ${s.role===r.id?'on':''}" data-rl="${r.id}"><span class="mde" style="font-size:24px">${r.e}</span><span class="nm"><b>${r.n}</b><small>${h?(h.id===s.id?'هذا الطالب':'حالياً: '+esc(h.n)):'غير مُسنَد'}</small></span></button>`}).join('')}
+   ${s.role?'<button class="btn red" data-rl="none" style="margin-top:8px">إزالة الدور</button>':''}</div>`,
+   e=>{const t=e.target.closest('[data-rl]');if(!t)return;const r=t.dataset.rl;if(r==='none')delete s.role;else{c.students.forEach(x=>{if(x.role===r)delete x.role});s.role=r}mark('meta');render();draw()});draw();
+}
+function openNote(c,s){
+  const N2=notesOf(c.id,s.id);
+  openSheet(`<div class="grab"></div><div class="row"><h3 class="nm">ملاحظة — ${esc(s.n)}</h3><button class="btn" data-close>إغلاق</button></div>
+   <textarea id="noteT" rows="3" style="width:100%;margin-top:10px" placeholder="اكتب ملاحظتك عن الطالب…"></textarea>
+   <div class="bar"><button class="btn pri" data-save>حفظ الملاحظة</button></div>
+   <div class="dlist">${N2.map((n,k)=>`<div class="drow"><span class="nm"><b style="font-weight:600">${esc(n.x)}</b><small>${esc(hijri(new Date(n.t),true))}</small></span><button class="dbin" data-dn="${k}" aria-label="حذف">${SVGI.trash}</button></div>`).join('')}</div>`);
+  $('#sheet').onclick=e=>{const t=e.target.closest('[data-close],[data-save],[data-dn]');if(!t)return;
+    if(t.dataset.close!=null){closeSheet();return}
+    if(t.dataset.save!=null){const x=$('#noteT').value.trim();if(!x)return;N2.unshift({t:Date.now(),x});mark('cls_'+c.id);render();openNote(c,s);showToast('حُفظت الملاحظة',false);return}
+    if(t.dataset.dn){N2.splice(+t.dataset.dn,1);mark('cls_'+c.id);render();openNote(c,s)}};
+}
+function openProfile(c,s){
+  const N2=notesOf(c.id,s.id);const r=ROLES.find(x=>x.id===s.role);const m=(s.md||[]).map(id=>MEDALS.find(x=>x.id===id)).filter(Boolean);
+  subSheet(c,s,'ملف الطالب',`
+   <div class="card"><div class="f"><label>جوال ولي الأمر</label><input id="phIn" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" value="${esc(s.ph||'')}"></div><button class="btn" data-ph>حفظ الرقم</button></div>
+   ${(r||m.length)?`<div class="card"><h4>التكريم</h4>${r?`<p style="margin:0 0 6px">${r.e} ${esc(r.n)}</p>`:''}<div class="sum">${m.map(x=>`<span class="sumc">${x.e} ${esc(x.n)}</span>`).join('')}</div></div>`:''}
+   ${studentSummaryHTML(c,s)}
+   <div class="card"><h4>الملاحظات (${ar(N2.length)})</h4>${N2.map(n=>`<p style="margin:0 0 6px">• ${esc(n.x)} <span class="note">${esc(hijri(new Date(n.t)))}</span></p>`).join('')||'<p class="note">لا توجد ملاحظات</p>'}<button class="btn" data-addnote>إضافة ملاحظة</button></div>`,
+   e=>{const t=e.target.closest('[data-ph],[data-addnote],[data-copysum]');if(!t)return;
+     if(t.dataset.ph!=null){s.ph=$('#phIn').value.replace(/[^\d+]/g,'');mark('meta');showToast('حُفظ رقم ولي الأمر',false);return}
+     if(t.dataset.addnote!=null){openNote(c,s);return}
+     if(t.dataset.copysum!=null){navigator.clipboard.writeText(studentSummaryText(c,s)).then(()=>showToast('تم نسخ ملف الطالب',false),()=>showToast('تعذّر النسخ',false))}});
+}
+function openEvals(c,s){
+  const G=groups(evs(c.id).filter(e=>e.s===s.id&&inP(e)));
+  subSheet(c,s,'تقييمات الطالب — '+esc(pName(S.curP)),`<div class="strip">${G.map(g=>`<button class="sb2" data-eg="${esc(g.b)}">${gIcon(g,true)}</button>`).join('')||'<span class="note">لا توجد تقييمات</span>'}</div><p class="note">اضغط أي تقييم لترى تواريخه وتحذف منه.</p>`,
+   e=>{const t=e.target.closest('[data-eg]');if(t)openDates(c,s,t.dataset.eg)});
+}
+function waNum(p){p=String(p||'').replace(/\D/g,'');if(p.startsWith('00'))p=p.slice(2);if(p.startsWith('05'))p='966'+p.slice(1);else if(p.startsWith('5')&&p.length===9)p='966'+p;return p}
+function evalText(c,s){
+  const G=groups(evs(c.id).filter(e=>e.s===s.id&&inP(e)));const pos=G.filter(g=>beh(g.b).id[0]==='b'),neg=G.filter(g=>beh(g.b).id[0]==='n');
+  return ['السلام عليكم ورحمة الله وبركاته','ولي أمر الطالب/ '+s.n+' المحترم،','نفيدكم بملخص متابعة ابنكم في مادة '+c.subject+' ('+pName(S.curP)+'):',
+   pos.length?'✅ الإيجابيات: '+pos.map(g=>beh(g.b).n+' ×'+ar(g.n)).join('، '):'',
+   neg.length?'⚠️ يحتاج إلى متابعة: '+neg.map(g=>beh(g.b).n+' ×'+ar(g.n)).join('، '):'',
+   'الدرجة الحالية: '+ar(total(c.id,s.id))+' من '+ar(totalMax()),'شاكرين تعاونكم.',tchr()?'معلم المادة: '+tchr():''].filter(Boolean).join('\n');
+}
+function openWa(c,s){
+  subSheet(c,s,'مراسلة ولي الأمر',`<div class="f"><label>جوال ولي الأمر</label><input id="phIn" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" value="${esc(s.ph||'')}"></div>
+   <div class="f"><label>نص الرسالة</label><textarea id="waT" rows="9" style="width:100%">${esc(evalText(c,s))}</textarea></div>
+   <div class="bar"><button class="btn pri" data-go>${SVGI.wa.replace('<svg ','<svg width="18" height="18" ')} فتح واتساب</button><button class="btn" data-cp>نسخ النص</button></div>`,
+   e=>{const t=e.target.closest('[data-go],[data-cp]');if(!t)return;const txt=$('#waT').value;
+     if(t.dataset.cp!=null){navigator.clipboard.writeText(txt).then(()=>showToast('تم النسخ',false));return}
+     const ph=$('#phIn').value.replace(/[^\d+]/g,'');if(ph&&ph!==s.ph){s.ph=ph;mark('meta')}
+     const u=(ph?'https://wa.me/'+waNum(ph):'https://wa.me/')+'?text='+encodeURIComponent(txt);window.open(u,'_blank','noopener')});
+}
+function openMove(c,s){
+  const others=S.classes.filter(k=>k.id!==c.id);
+  subSheet(c,s,'نقل إلى فصل آخر',others.length?`<div class="dlist">${others.map(k=>`<button class="drow" data-mv="${esc(k.id)}"><span class="nm"><b>${esc(k.name)}</b><small>${ar(k.students.length)} طالباً</small></span></button>`).join('')}</div>`:'<p class="note">لا يوجد فصل آخر</p>',
+   e=>{const t=e.target.closest('[data-mv]');if(!t)return;const k=S.classes.find(x=>x.id===t.dataset.mv);
+     confirmBox('نقل '+s.n+' إلى '+k.name+' مع تقييماته؟',()=>{const mine=evs(c.id).filter(x=>x.s===s.id);
+       EV[c.id]=evs(c.id).filter(x=>x.s!==s.id);mine.forEach(x=>markEv(x));mine.forEach(x=>{const e2={...x,c:k.id};evs(k.id).push(e2);markEv(e2)});
+       c.students=c.students.filter(x=>x.id!==s.id);k.students.push(s);sortClass(k);
+       const d0=dat(c.id),d1=dat(k.id);if(d0.notes&&d0.notes[s.id]){d1.notes=d1.notes||{};d1.notes[s.id]=d0.notes[s.id];delete d0.notes[s.id]}
+       Object.entries(d0.att).forEach(([dk,m])=>{if(m[s.id]){(d1.att[dk]=d1.att[dk]||{})[s.id]=m[s.id];delete m[s.id]}});
+       if(d0.man[s.id]){d1.man[s.id]=d0.man[s.id];delete d0.man[s.id]}
+       mark('meta');mark('cls_'+c.id);mark('cls_'+k.id);closeSheet();render();showToast('نُقل '+s.n+' إلى '+k.name,false)})});
+}
+function delStudent(c,s){
+  confirmBox('حذف '+s.n+'؟ ينتقل إلى المحذوفات ويمكنك استرجاعه.',()=>{
+    const mine=evs(c.id).filter(x=>x.s===s.id);EV[c.id]=evs(c.id).filter(x=>x.s!==s.id);mine.forEach(x=>markEv(x));
+    trashOf(c.id).unshift({k:'st',s:{...s},e:mine.map(x=>({i:x.i,s:x.s,b:x.b,p:x.p,d:x.d,t:x.t,g:x.g})),at:Date.now()});
+    c.students=c.students.filter(x=>x.id!==s.id);EXP.delete(s.id);mark('meta');mark('cls_'+c.id);closeSheet();render();showToast('حُذف الطالب ونُقل إلى المحذوفات',false)});
+}
+
+/* ============ مولّد PDF داخلي (HTML → صورة → PDF) ============ */
+const PDFW=794,PDFH=1123;
+function pageImg(html){return new Promise((res,rej)=>{
+  const sc=2;const d=document.createElement('div');d.innerHTML=html;
+  const xhtml=new XMLSerializer().serializeToString(d);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${PDFW*sc}" height="${PDFH*sc}"><foreignObject x="0" y="0" width="${PDFW}" height="${PDFH}" transform="scale(${sc})"><div xmlns="http://www.w3.org/1999/xhtml" dir="rtl" style="width:${PDFW}px;height:${PDFH}px;overflow:hidden;background:#fff"><style>${PCSS}</style>${xhtml}</div></foreignObject></svg>`;
+  const img=new Image();img.onload=()=>{try{const cv=document.createElement('canvas');cv.width=PDFW*sc;cv.height=PDFH*sc;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0);res(cv.toDataURL('image/jpeg',.9))}catch(e){rej(e)}};
+  img.onerror=()=>rej(new Error('img'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+function b64bytes(d){const s=atob(d.split(',')[1]);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function jpegSize(u){let i=2;while(i<u.length){if(u[i]!==0xFF){i++;continue}const m=u[i+1];const L=(u[i+2]<<8)|u[i+3];if(m>=0xC0&&m<=0xC3)return {h:(u[i+5]<<8)|u[i+6],w:(u[i+7]<<8)|u[i+8]};i+=2+L}return {w:PDFW*2,h:PDFH*2}}
+function buildPdf(jpgs){
+  const enc=new TextEncoder();const parts=[];let len=0;const off=[];
+  const push=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+  push('%PDF-1.4\n');
+  const n=jpgs.length;const W=595.28,H=841.89;
+  const obj=(id,body)=>{off[id]=len;push(id+' 0 obj\n');body();push('\nendobj\n')};
+  obj(1,()=>push('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2,()=>push(`<< /Type /Pages /Count ${n} /Kids [${jpgs.map((_,i)=>(3+i*3)+' 0 R').join(' ')}] >>`));
+  jpgs.forEach((u,i)=>{const p=3+i*3,im=p+1,ct=p+2;const sz=jpegSize(u);const cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+    obj(p,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>`));
+    obj(im,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${sz.w} /Height ${sz.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${u.length} >>\nstream\n`);push(u);push('\nendstream')});
+    obj(ct,()=>push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`))});
+  const xo=len;const tot=3+n*3;let x=`xref\n0 ${tot}\n0000000000 65535 f \n`;for(let i=1;i<tot;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+  push(x+`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function makePdf(pages,prog){const out=[];for(let i=0;i<pages.length;i++){prog&&prog(i+1,pages.length);out.push(b64bytes(await pageImg(pages[i])))}return buildPdf(out)}
+
+/* ---- تصميم الصفحات ---- */
+const PCSS=`*{box-sizing:border-box}.pg{width:794px;height:1123px;padding:26px;font-family:Tahoma,'Noto Sans Arabic',Arial,sans-serif;color:#13294b;font-size:15px;line-height:1.6}
+.fr{height:100%;border:2.5px solid #13294b;border-radius:16px;padding:5px}.fi{height:100%;border:1.2px solid #c9a227;border-radius:12px;padding:20px 24px;display:flex;flex-direction:column}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;font-size:12.5px;font-weight:700;line-height:1.7}.hd .l{text-align:left;color:#5b6478}
+.rb{margin:14px 0 12px;background:linear-gradient(90deg,#0f7c80,#13294b);color:#fff;border-radius:12px;padding:10px 18px;display:flex;justify-content:space-between;align-items:center}
+.rb h1{margin:0;font-size:21px}.bd{background:#c9a227;color:#13294b;border-radius:99px;padding:3px 14px;font-weight:800;font-size:13px}
+.inf{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;background:#f4f6fa;border:1px solid #e1e6ef;border-radius:12px;padding:10px 16px;font-size:13.5px}.inf b{color:#0f7c80}
+.sts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.sc{border:1px solid #e1e6ef;border-radius:12px;padding:8px;text-align:center}.sc b{display:block;font-size:28px;line-height:1.25}.sc small{color:#5b6478;font-weight:700;font-size:11.5px}
+h3{font-size:16.5px;margin:14px 0 8px;color:#13294b;border-right:4px solid #c9a227;padding-right:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:#13294b;color:#fff;padding:7px 8px;font-weight:700}td{padding:7px 8px;border-bottom:1px solid #e6eaf1}.cl td{padding:5px 6px;font-size:13px}.cl th{font-size:12.5px;padding:6px}tr:nth-child(even) td{background:#f8fafc}
+.c{text-align:center}.pos{color:#11865a;font-weight:700}.neg{color:#c62f2a;font-weight:700}.tg{display:inline-block;border-radius:99px;padding:0 10px;font-size:11.5px;font-weight:700}.tp{background:#e3f4ec;color:#11865a}.tn{background:#fbe6e5;color:#c62f2a}
+.gr2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.gc{border:1px solid #e1e6ef;border-radius:12px;padding:8px 12px}.gc.t{background:#13294b;color:#fff;border-color:#13294b}.gc b{font-size:20px}.br{height:7px;background:#e6eaf1;border-radius:9px;margin-top:4px;overflow:hidden}.br i{display:block;height:100%;background:linear-gradient(90deg,#0f7c80,#13294b)}.gc.t .br{background:rgba(255,255,255,.25)}.gc.t .br i{background:#c9a227}
+.sp{flex:1}.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center;font-size:12.5px;font-weight:700;margin-top:10px}.sig div{border-top:1.5px dashed #9aa5b8;padding-top:6px}
+.ft{text-align:center;color:#8a93a6;font-size:11px;margin-top:8px}.md{font-size:18px}.lt{font-size:15px;line-height:2.1}.box{border:1px solid #e1e6ef;border-radius:12px;padding:12px 16px;background:#fbfcfe}
+.cert .fi{align-items:center;text-align:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#fffdf5,#fff 60%)}.cert h1{font-size:44px;margin:6px 0;color:#13294b}.cert .big{font-size:34px;color:#0f7c80;font-weight:800;margin:10px 0}.cert .med{font-size:86px;line-height:1}`;
+function pHead(c,title,badge){return `<div class="hd"><div>المملكة العربية السعودية<br>وزارة التعليم<br>الإدارة العامة للتعليم بمنطقة المدينة المنورة<br>${esc(schl())}</div><div class="l">التاريخ: ${esc(hijri(new Date()))}<br>المادة: ${esc(c.subject)}<br>${esc(c.name)}</div></div><div class="rb"><h1>${title}</h1>${badge?`<span class="bd">${badge}</span>`:''}</div>`}
+const wrapPg=(h,cl='')=>`<div class="pg ${cl}"><div class="fr"><div class="fi">${h}</div></div></div>`;
+function studentPage(c,s){
+  const pid=S.curP;const G=groups(evs(c.id).filter(e=>e.s===s.id&&inP(e,pid)));
+  const pos=G.filter(g=>g.b[0]==='b'),neg=G.filter(g=>g.b[0]==='n');const posN=pos.reduce((a,g)=>a+g.n,0),negN=neg.reduce((a,g)=>a+g.n,0);
+  const top=G.slice().sort((a,b)=>b.n-a.n)[0];const tot=total(c.id,s.id,pid);
+  const r=ROLES.find(x=>x.id===s.role);const m=(s.md||[]).map(id=>MEDALS.find(x=>x.id===id)).filter(Boolean);
+  const N2=notesOf(c.id,s.id).slice(0,3);
+  const rows=[...pos,...neg].map(g=>{const b=beh(g.b);const isP=g.b[0]==='b';const eff=g.ev.reduce((a,x)=>a+x.p,0);
+    return `<tr><td>${esc(b.n)}</td><td class="c"><span class="tg ${isP?'tp':'tn'}">${isP?'إيجابية':'تحتاج متابعة'}</span></td><td class="c">${ar(g.n)}</td><td class="c ${eff<0?'neg':eff>0?'pos':''}">${eff?sgn(eff):'بلا خصم'}</td></tr>`}).join('');
+  const range=pRange(pid);
+  return wrapPg(`${pHead(c,'تقرير متابعة أداء طالب',esc(pName(pid)))}
+   <div class="inf"><div>اسم الطالب: <b>${esc(s.n)}</b></div><div>الفصل: <b>${esc(c.name)}</b></div><div>معلم المادة: <b>${esc(tchr())}</b></div><div>مدة الرصد: <b>${range.from?esc(hijri(kdate(range.from))):'بداية العام'} — ${esc(hijri(new Date()))}</b></div>
+   ${(r||m.length)?`<div style="grid-column:1/3">التكريم: ${r?`<b>${r.e} ${esc(r.n)}</b> `:''}${m.map(x=>`<span class="md">${x.e}</span> ${esc(x.n)}`).join('، ')}</div>`:''}</div>
+   <div class="sts"><div class="sc"><b class="pos">${ar(posN)}</b><small>ملاحظة إيجابية</small></div><div class="sc"><b class="neg">${ar(negN)}</b><small>ملاحظة تحتاج متابعة</small></div><div class="sc"><b>${top?ar(top.n):'٠'}</b><small>${top?'أكثر ملاحظة: '+esc(beh(top.b).n):'لا توجد ملاحظات'}</small></div><div class="sc"><b style="color:#13294b">${ar(tot)}</b><small>الدرجة من ${ar(totalMax())}</small></div></div>
+   <h3>سجل الملاحظات</h3>${rows?`<table><tr><th>الملاحظة</th><th>التصنيف</th><th>عدد المرات</th><th>أثرها في الدرجة</th></tr>${rows}</table>`:'<p>لا توجد ملاحظات مسجّلة في هذه الفترة.</p>'}
+   <h3>الدرجات</h3><div class="gr2">${S.cats.map(cat=>{const g=catGrade(c.id,s.id,cat,pid);return `<div class="gc"><small>${esc(cat.n)}</small><br><b>${ar(g.v)}</b> من ${ar(cat.max)}<div class="br"><i style="width:${g.v/cat.max*100}%"></i></div></div>`}).join('')}<div class="gc t"><small>المجموع</small><br><b>${ar(tot)}</b> من ${ar(totalMax())}<div class="br"><i style="width:${tot/totalMax()*100}%"></i></div></div></div>
+   ${N2.length?`<h3>ملاحظات المعلم</h3><div class="box">${N2.map(n=>`• ${esc(n.x)}`).join('<br>')}</div>`:''}
+   <div class="sp"></div><div class="sig"><div>معلم المادة<br>${esc(tchr())}</div><div>ولي أمر الطالب</div><div>مدير المدرسة<br>التوقيع والختم</div></div>
+   <div class="ft">أُعدّ هذا التقرير من سجل المتابعة اليومية في «حصّتي»، والدرجات تقديرية قابلة للتغيّر.</div>`);
+}
+function classPages(c){
+  const pid=S.curP;const per=20;const st=c.students;const pages=[];
+  for(let k=0;k<Math.max(1,st.length);k+=per){
+    const rows=st.slice(k,k+per).map((s,j)=>{const G=groups(evs(c.id).filter(e=>e.s===s.id&&inP(e,pid)));const pn=G.filter(g=>g.b[0]==='b').reduce((a,g)=>a+g.n,0);const nn=G.filter(g=>g.b[0]==='n');const nN=nn.reduce((a,g)=>a+g.n,0);
+      const topN=nn.slice().sort((a,b)=>b.n-a.n).slice(0,2).map(g=>esc(beh(g.b).n)+' ×'+ar(g.n)).join('، ');
+      return `<tr><td class="c">${ar(k+j+1)}</td><td>${esc(s.n)}</td><td class="c pos">${ar(pn)}</td><td class="c neg">${ar(nN)}</td><td style="font-size:11.5px">${topN||'—'}</td>${S.cats.map(cat=>`<td class="c">${ar(catGrade(c.id,s.id,cat,pid).v)}</td>`).join('')}<td class="c"><b>${ar(total(c.id,s.id,pid))}</b></td></tr>`}).join('');
+    pages.push(wrapPg(`${pHead(c,'كشف متابعة تقييمات الطلاب',esc(pName(pid)))}
+     <div class="inf"><div>الفصل: <b>${esc(c.name)}</b> — عدد الطلاب: <b>${ar(st.length)}</b></div><div>معلم المادة: <b>${esc(tchr())}</b></div></div>
+     <table class="cl" style="margin-top:12px"><tr><th>م</th><th>اسم الطالب</th><th>إيجابية</th><th>سلبية</th><th>أبرز ما يحتاج متابعة</th>${S.cats.map(cat=>`<th>${cat.id==='c1'?'المشاركة':cat.id==='c2'?'الشفهي':esc(cat.n)}<br>/${ar(cat.max)}</th>`).join('')}<th>المجموع<br>/${ar(totalMax())}</th></tr>${rows}</table>
+     <div class="sp"></div><div class="sig"><div>معلم المادة<br>${esc(tchr())}</div><div>وكيل الشؤون التعليمية</div><div>مدير المدرسة</div></div>
+     <div class="ft">صفحة ${ar(k/per+1)} من ${ar(Math.ceil(st.length/per)||1)} — من سجل «حصّتي»</div>`))}
+  return pages;
+}
+function certPage(c,s,reason){const m=(s.md||[]).map(id=>MEDALS.find(x=>x.id===id)).filter(Boolean)[0];
+  return wrapPg(`<div class="hd" style="width:100%"><div>المملكة العربية السعودية<br>وزارة التعليم<br>${esc(schl())}</div><div class="l">${esc(hijri(new Date()))}</div></div>
+   <div class="sp"></div><div class="med">${m?m.e:'🏅'}</div><h1>شهادة شكر وتقدير</h1>
+   <p class="lt" style="font-size:19px;margin:8px 40px">يسرّ معلم مادة ${esc(c.subject)} أن يتقدّم بالشكر والتقدير للطالب</p>
+   <div class="big">${esc(s.n)}</div><p class="lt" style="font-size:18px;margin:0 50px">${esc(c.name)}<br>${esc(reason)}<br>متمنّين له دوام التوفيق والنجاح.</p>
+   <div class="sp"></div><div class="sig" style="width:100%"><div>معلم المادة<br>${esc(tchr())}</div><div></div><div>مدير المدرسة</div></div>`,'cert')}
+function weakPage(c,s){const G=groups(evs(c.id).filter(e=>e.s===s.id&&inP(e))).filter(g=>g.b[0]==='n');
+  return wrapPg(`${pHead(c,'إشعار ولي أمر بمستوى الطالب الدراسي','')}
+   <div class="lt"><b>المكرّم ولي أمر الطالب/ ${esc(s.n)}</b> &nbsp; المحترم<br>السلام عليكم ورحمة الله وبركاته، وبعد:<br>
+   نفيدكم بأن ابنكم في ${esc(c.name)} يحتاج إلى متابعة في مادة <b>${esc(c.subject)}</b>، وذلك وفق ما رُصد خلال ${esc(pName(S.curP))}:</div>
+   ${G.length?`<table style="margin:8px 0"><tr><th>الملاحظة</th><th>عدد المرات</th></tr>${G.map(g=>`<tr><td>${esc(beh(g.b).n)}</td><td class="c">${ar(g.n)}</td></tr>`).join('')}</table>`:''}
+   <div class="lt">الدرجة الحالية: <b>${ar(total(c.id,s.id))}</b> من ${ar(totalMax())}.<br>
+   ونأمل تعاونكم في متابعة واجباته اليومية ومراجعة دروسه معه، والتواصل مع المدرسة عند الحاجة، شاكرين لكم حسن تعاونكم.</div>
+   <div class="sp"></div><div class="box lt" style="font-size:13.5px">اطّلعتُ على الإشعار، وسأعمل على متابعة ابني.<br>اسم ولي الأمر: ......................................... التوقيع: ................... التاريخ: ..........................</div>
+   <div class="sig"><div>معلم المادة<br>${esc(tchr())}</div><div>الموجّه الطلابي</div><div>مدير المدرسة</div></div>`)}
+function referPage(c,s,to,why,acts){const G=groups(evs(c.id).filter(e=>e.s===s.id&&inP(e))).filter(g=>g.b[0]==='n');
+  return wrapPg(`${pHead(c,'نموذج إحالة طالب','')}
+   <div class="inf"><div>اسم الطالب: <b>${esc(s.n)}</b></div><div>الفصل: <b>${esc(c.name)}</b></div><div>المُحال إليه: <b>${esc(to)}</b></div><div>المُحيل: <b>${esc(tchr())}</b> — معلم ${esc(c.subject)}</div></div>
+   <h3>سبب الإحالة</h3><div class="box lt">${esc(why)||'—'}</div>
+   <h3>الملاحظات المرصودة (${esc(pName(S.curP))})</h3>${G.length?`<table><tr><th>الملاحظة</th><th>عدد المرات</th></tr>${G.map(g=>`<tr><td>${esc(beh(g.b).n)}</td><td class="c">${ar(g.n)}</td></tr>`).join('')}</table>`:'<p>—</p>'}
+   <h3>الإجراءات التي اتخذها المعلم</h3><div class="box lt">${acts.map(a=>'☑ '+esc(a)).join('<br>')||'—'}</div>
+   <h3>إفادة ${esc(to)}</h3><div class="box" style="height:110px"></div>
+   <div class="sp"></div><div class="sig"><div>المعلم المُحيل<br>${esc(tchr())}</div><div>${esc(to)}</div><div>مدير المدرسة</div></div>`)}
+
+/* ---- إخراج ومشاركة الملف ---- */
+const safeName=t=>t.replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'-');
+async function deliverPdf(pages,name,label,shareText){
+  openSheet(`<div class="grab"></div><div class="pdfwait"><div class="spin"></div><b id="pdfP">جاري تجهيز ${esc(label)}…</b></div>`);
+  let blob;try{blob=await makePdf(pages,(i,n)=>{const p=$('#pdfP');if(p&&n>1)p.textContent='جاري تجهيز '+label+'… صفحة '+ar(i)+' من '+ar(n)})}
+  catch(e){openSheet(`<div class="grab"></div><h3>تعذّر إنشاء الملف</h3><p class="note">${esc(String(e&&e.message||e))}</p><button class="btn" data-close>إغلاق</button>`);$('#sheet').onclick=e=>{if(e.target.closest('[data-close]'))closeSheet()};return}
+  const file=new File([blob],name,{type:'application/pdf'});const url=URL.createObjectURL(blob);
+  const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  openSheet(`<div class="grab"></div><div class="row"><span class="mic2" style="--mc:#c62f2a">${SVGI.pdf}</span><div class="nm"><h3>${esc(label)}</h3><span class="note">${esc(name)} — ${ar(pages.length)} ${pages.length===1?'صفحة':'صفحات'}</span></div><button class="btn" data-close>إغلاق</button></div>
+   <div class="pdfacts">${canShare?`<button class="btn pri" data-sh>${SVGI.share} مشاركة (واتساب وغيره)</button>`:''}<button class="btn ${canShare?'':'pri'}" data-dl>${SVGI.pdf.replace('<svg ','<svg width="18" height="18" ')} تنزيل PDF</button><a class="btn" href="${url}" target="_blank" rel="noopener">فتح الملف</a></div>`);
+  $('#sheet').onclick=async e=>{const t=e.target.closest('[data-close],[data-sh],[data-dl]');if(!t)return;
+    if(t.dataset.close!=null){closeSheet();return}
+    if(t.dataset.sh!=null){try{await navigator.share({files:[file],title:label,text:shareText||label})}catch(err){if(err&&err.name!=='AbortError')showToast('تعذّرت المشاركة، استخدم التنزيل',false)}return}
+    if(t.dataset.dl!=null){const ok=await saveFile(name,blob);showToast(ok?'تم تنزيل الملف':'تعذّر التنزيل',false)}};
+}
+function shareStudentPdf(c,s,forParent){deliverPdf([studentPage(c,s)],safeName('تقرير-'+s.n)+'.pdf',forParent?'التقرير المحدّث لولي الأمر':'تقرير الطالب',forParent?evalText(c,s):'')}
+function openCert(c,s){
+  subSheet(c,s,'شهادة تميّز',`<div class="f"><label>سبب التكريم</label><input id="crR" value="لتميّزه وانضباطه ومشاركته الفاعلة في الحصة"></div><div class="bar"><button class="btn pri" data-mk>إنشاء الشهادة PDF</button></div>`,
+   e=>{if(e.target.closest('[data-mk]'))deliverPdf([certPage(c,s,$('#crR').value.trim())],safeName('شهادة-'+s.n)+'.pdf','شهادة التميّز')});
+}
+function openWeak(c,s){deliverPdf([weakPage(c,s)],safeName('إشعار-'+s.n)+'.pdf','إشعار ضعف دراسي')}
+function openRefer(c,s){
+  const G=groups(evs(c.id).filter(e=>e.s===s.id&&inP(e))).filter(g=>g.b[0]==='n');
+  const ACTS=['تنبيه شفهي للطالب','تواصل مع ولي الأمر','تغيير مكان جلوس الطالب','حرمان من بعض المزايا','توقيع الطالب على تعهّد'];
+  subSheet(c,s,'إحالة إدارية',`<div class="f"><label>المُحال إليه</label><select id="rfTo"><option>وكيل شؤون الطلاب</option><option>الموجّه الطلابي</option><option>مدير المدرسة</option></select></div>
+   <div class="f"><label>سبب الإحالة</label><textarea id="rfW" rows="3" style="width:100%">${esc(G.length?'تكرار الملاحظات التالية: '+G.map(g=>beh(g.b).n+' ('+ar(g.n)+')').join('، '):'')}</textarea></div>
+   <label style="font-weight:700;font-size:14px">الإجراءات المتخذة</label><div class="pkopts" style="flex-direction:column;gap:6px">${ACTS.map((a,i)=>`<label><input type="checkbox" data-ac="${i}" ${i<2?'checked':''}> ${a}</label>`).join('')}</div>
+   <div class="bar" style="margin-top:12px"><button class="btn pri" data-mk>إنشاء نموذج الإحالة PDF</button></div>`,
+   e=>{if(!e.target.closest('[data-mk]'))return;const acts=[...document.querySelectorAll('[data-ac]')].filter(x=>x.checked).map(x=>ACTS[+x.dataset.ac]);
+     deliverPdf([referPage(c,s,$('#rfTo').value,$('#rfW').value.trim(),acts)],safeName('إحالة-'+s.n)+'.pdf','نموذج الإحالة')});
+}
+function openShareAll(c){
+  openSheet(`<div class="grab"></div><div class="row"><h3 class="nm">مشاركة التقييمات — ${esc(c.name)}</h3><button class="btn" data-close>إغلاق</button></div>
+   <p class="note">${esc(pName(S.curP))} — ${ar(c.students.length)} طالباً</p>
+   <div class="mgrp">${moreRow('cls','list','#13294b','كشف الفصل كاملاً','جدول واحد بكل الطلاب وتقييماتهم ودرجاتهم — PDF')}
+   ${moreRow('all','print','#2f6fd6','تقارير جميع الطلاب','صفحة تقرير لكل طالب في ملف واحد — PDF')}
+   ${moreRow('trash','bin','#64748b','المحذوفات','التقييمات والطلاب المحذوفون — استرجاع')}</div>`);
+  $('#sheet').onclick=e=>{const t=e.target.closest('[data-close],[data-m]');if(!t)return;if(t.dataset.close!=null){closeSheet();return}
+    if(t.dataset.m==='cls')deliverPdf(classPages(c),safeName('كشف-'+c.name)+'.pdf','كشف الفصل');
+    if(t.dataset.m==='all')deliverPdf(c.students.map(s=>studentPage(c,s)),safeName('تقارير-'+c.name)+'.pdf','تقارير جميع الطلاب');
+    if(t.dataset.m==='trash')openTrash(c)};
+}
 
 /* ============ الاختيار العشوائي ============ */
 const PK={used:{},mode:'pick',size:4,exAbs:true,noRep:true,last:null,groups:null};

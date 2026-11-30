@@ -389,8 +389,8 @@ const initials=n=>{const t=n.trim().split(/\s+/);return (t[0]||'').slice(0,1)+((
 
 /* ============ البيانات الافتراضية ============ */
 const CATS0=[
- {id:'c1',n:'المهام الأدائية والمشاركة والتفاعل',max:40,base:40,step:1},
- {id:'c2',n:'التقويمات الشفهية والتحريرية',max:20,base:20,step:0.5}];
+ {id:'c1',n:'المشاركة والواجبات والمهام الأدائية',max:40,base:40,step:1},
+ {id:'c2',n:'الاختبار الفتري',max:20,base:20,step:0.5}];
 const B=(id,n,p,cat,ic,syn)=>({id,n,p,cat,ic,syn});
 const BEH0=[
  B('b1','صح',0,'c2','check','صحيح، اجابة صحيحة، احسنت، صح عليه'),
@@ -471,6 +471,9 @@ function applySeeds(){
     Object.values(EV).forEach(a=>a.forEach(e=>{const b=beh(e.b);if(b)e.p=b.p}));
     S.cats.forEach(c=>{c.base=c.max});
     S.seeds.push('points-v3');ch=true}
+  if(!S.seeds.includes('cat-names-v2')){
+    S.cats.forEach(c=>{if(c.id==='c1')c.n='المشاركة والواجبات والمهام الأدائية';if(c.id==='c2')c.n='الاختبار الفتري'});
+    S.seeds.push('cat-names-v2');ch=true}
   if(!S.seeds.includes('pct2-n13-n14')){
     const pv={n13:-0.1,n14:-0.05};
     S.beh.forEach(b=>{if(pv[b.id]!=null){b.p=pv[b.id];b.cat='c1'}});
@@ -1460,7 +1463,7 @@ function classPages(c){
       return `<tr><td class="c">${ar(k+j+1)}</td><td>${esc(s.n)}</td><td class="c pos">${ar(pn)}</td><td class="c neg">${ar(nN)}</td><td style="font-size:11.5px">${topN||'—'}</td>${S.cats.map(cat=>`<td class="c">${ar(catGrade(c.id,s.id,cat,pid).v)}</td>`).join('')}<td class="c"><b>${ar(total(c.id,s.id,pid))}</b></td></tr>`}).join('');
     pages.push(wrapPg(`${pHead(c,'كشف متابعة تقييمات الطلاب',esc(pName(pid)))}
      <div class="inf"><div>الفصل: <b>${esc(c.name)}</b> — عدد الطلاب: <b>${ar(st.length)}</b></div><div>معلم المادة: <b>${esc(tchr())}</b></div></div>
-     <table class="cl" style="margin-top:12px"><tr><th>م</th><th>اسم الطالب</th><th>إيجابية</th><th>سلبية</th><th>أبرز ما يحتاج متابعة</th>${S.cats.map(cat=>`<th>${cat.id==='c1'?'المشاركة':cat.id==='c2'?'الشفهي':esc(cat.n)}<br>/${ar(cat.max)}</th>`).join('')}<th>المجموع<br>/${ar(totalMax())}</th></tr>${rows}</table>
+     <table class="cl" style="margin-top:12px"><tr><th>م</th><th>اسم الطالب</th><th>إيجابية</th><th>سلبية</th><th>أبرز ما يحتاج متابعة</th>${S.cats.map(cat=>`<th>${cat.id==='c1'?'المشاركة والمهام':cat.id==='c2'?'الاختبار الفتري':esc(cat.n)}<br>/${ar(cat.max)}</th>`).join('')}<th>المجموع<br>/${ar(totalMax())}</th></tr>${rows}</table>
      <div class="sp"></div><div class="sig"><div>معلم المادة<br>${esc(tchr())}</div><div>وكيل الشؤون التعليمية</div><div>مدير المدرسة</div></div>
      <div class="ft">صفحة ${ar(k/per+1)} من ${ar(Math.ceil(st.length/per)||1)} — من سجل «حصّتي»</div>`))}
   return pages;
@@ -1495,13 +1498,17 @@ async function deliverPdf(pages,name,label,shareText){
   openSheet(`<div class="grab"></div><div class="pdfwait"><div class="spin"></div><b id="pdfP">جاري تجهيز ${esc(label)}…</b></div>`);
   let blob;try{blob=await makePdf(pages,(i,n)=>{const p=$('#pdfP');if(p&&n>1)p.textContent='جاري تجهيز '+label+'… صفحة '+ar(i)+' من '+ar(n)})}
   catch(e){openSheet(`<div class="grab"></div><h3>تعذّر إنشاء الملف</h3><p class="note">${esc(String(e&&e.message||e))}</p><button class="btn" data-close>إغلاق</button>`);$('#sheet').onclick=e=>{if(e.target.closest('[data-close]'))closeSheet()};return}
-  const file=new File([blob],name,{type:'application/pdf'});const url=URL.createObjectURL(blob);
+  const file=new File([blob],name,{type:'application/pdf'});const url=URL.createObjectURL(blob);window.__lastPdf=url;
   const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
   openSheet(`<div class="grab"></div><div class="row"><span class="mic2" style="--mc:#c62f2a">${SVGI.pdf}</span><div class="nm"><h3>${esc(label)}</h3><span class="note">${esc(name)} — ${ar(pages.length)} ${pages.length===1?'صفحة':'صفحات'}</span></div><button class="btn" data-close>إغلاق</button></div>
-   <div class="pdfacts">${canShare?`<button class="btn pri" data-sh>${SVGI.share} مشاركة (واتساب وغيره)</button>`:''}<button class="btn ${canShare?'':'pri'}" data-dl>${SVGI.pdf.replace('<svg ','<svg width="18" height="18" ')} تنزيل PDF</button><a class="btn" href="${url}" target="_blank" rel="noopener">فتح الملف</a></div>`);
+   <div class="pdfacts"><button class="btn pri" data-sh>${SVGI.share} مشاركة عبر التطبيقات</button><button class="btn" data-dl>${SVGI.pdf.replace('<svg ','<svg width="18" height="18" ')} تنزيل PDF</button></div>
+   <p class="note" id="shNote" style="display:none;margin-top:10px"></p>`);
   $('#sheet').onclick=async e=>{const t=e.target.closest('[data-close],[data-sh],[data-dl]');if(!t)return;
     if(t.dataset.close!=null){closeSheet();return}
-    if(t.dataset.sh!=null){try{await navigator.share({files:[file],title:label,text:shareText||label})}catch(err){if(err&&err.name!=='AbortError')showToast('تعذّرت المشاركة، استخدم التنزيل',false)}return}
+    if(t.dataset.sh!=null){
+      if(navigator.share){try{await navigator.share(canShare?{files:[file],title:label}:{files:[file],title:label,text:shareText||label});return}catch(err){if(err&&err.name==='AbortError')return}}
+      const n=$('#shNote');n.style.display='';n.textContent=STANDALONE?'جهازك لم يسمح بالمشاركة المباشرة، فنزّلنا الملف: افتحه من الإشعار ثم اضغط «مشاركة».':'داخل تطبيق Claude لا تظهر قائمة التطبيقات. نزّلنا الملف: افتحه من الإشعار ثم اضغط «مشاركة»، أو افتح «حصّتي» من أيقونتها على الشاشة الرئيسية لتظهر قائمة التطبيقات مباشرة.';
+      const ok=await saveFile(name,blob);if(!ok)showToast('تعذّر التنزيل',false);return}
     if(t.dataset.dl!=null){const ok=await saveFile(name,blob);showToast(ok?'تم تنزيل الملف':'تعذّر التنزيل',false)}};
 }
 function shareStudentPdf(c,s,forParent){deliverPdf([studentPage(c,s)],safeName('تقرير-'+s.n)+'.pdf',forParent?'التقرير المحدّث لولي الأمر':'تقرير الطالب',forParent?evalText(c,s):'')}

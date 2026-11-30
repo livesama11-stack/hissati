@@ -97,18 +97,18 @@ main{padding:14px max(4vw,14px);max-width:1100px;margin:0 auto}
 .a-escaped{background:color-mix(in srgb,#7a3fb8 15%,transparent);color:#7a3fb8}
 .ck{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
 .st.sel .ck{background:var(--teal);border-color:var(--teal);color:#fff}
-nav.tabs{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;z-index:30;border-radius:24px;background:light-dark(rgba(255,255,255,.88),rgba(18,32,54,.9));-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid light-dark(rgba(19,41,75,.08),rgba(255,255,255,.08));box-shadow:0 12px 32px rgba(19,41,75,.18),0 2px 6px rgba(19,41,75,.08)}
+nav.tabs{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;right:10px;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;z-index:30;border-radius:24px;background:light-dark(rgba(255,255,255,.88),rgba(18,32,54,.9));-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid light-dark(rgba(19,41,75,.08),rgba(255,255,255,.08));box-shadow:0 12px 32px rgba(19,41,75,.18),0 2px 6px rgba(19,41,75,.08)}
 nav.tabs button{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:var(--mute);border-radius:18px;position:relative;transition:color .2s}
-nav.tabs .ti{width:46px;height:30px;border-radius:15px;display:grid;place-items:center;transition:background .25s,transform .25s,box-shadow .25s}
+nav.tabs .ti{width:44px;height:30px;border-radius:15px;display:grid;place-items:center;transition:background .25s,transform .25s,box-shadow .25s}
 nav.tabs svg{width:22px;height:22px}
-nav.tabs button.on{color:var(--navy)}
 nav.tabs button.on .ti{background:linear-gradient(135deg,var(--teal),var(--navy));color:#fff;box-shadow:0 6px 14px rgba(15,124,128,.35);transform:translateY(-1px)}
 nav.tabs button.on .tl{color:var(--ink)}
 nav.tabs button:active .ti{transform:scale(.92)}
-.gear{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);transition:transform .3s,background .2s}
+.gear{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);transition:transform .3s,background .2s;flex:none}
 .gear:active{transform:rotate(60deg)}
 .gear.on{background:#fff;color:var(--navy)}
 #mic,#micMode,#chromeGuide,#kbGuide{display:none!important}
+.hrow2{gap:8px;align-items:center}.hrow2 .chips{flex:1;min-width:0}.hrow2 #hdrRand{margin-top:10px}
 .sheet-bg{position:fixed;inset:0;background:rgba(5,15,30,.5);z-index:50;display:none;align-items:flex-end;justify-content:center}
 .sheet-bg.show{display:flex}
 .sheet{background:var(--bg);width:min(100%,760px);max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:14px 16px 24px}
@@ -195,7 +195,35 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
 .note{font-size:12px;color:var(--mute)}
 .choice{display:block;width:100%;text-align:start;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:8px;font-weight:700;min-height:48px}
 @media(max-width:600px){.brand{font-size:19px}.cmd{margin-top:-50px}.go{display:none}.cols{gap:6px}.bh{padding:6px}.bh>span:not(.ic){font-size:13px}.ic{width:30px;height:30px}.brow{grid-template-columns:minmax(0,1fr) 60px 44px}.brow select{grid-column:1/3}}
+
+
+nav.tabs button[data-t=ach] .ti{color:var(--gold)}nav.tabs button[data-t=ach] svg{filter:drop-shadow(0 2px 4px rgba(212,167,44,.35))}
+.sheet-bg{z-index:80}.conf{z-index:95}.toast{z-index:90}
+.achwrap{position:fixed;inset:0;z-index:75;background:var(--bg);display:none}.achwrap.show{display:block}
+.achwrap iframe{border:0;width:100%;height:100%;display:block}
+.chip.rand{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--navy)}
+.pkseg{display:flex;background:var(--soft);border-radius:12px;padding:3px;gap:3px}
+.pkseg button{flex:1;min-height:42px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute)}
+.pkseg button.on{background:var(--card);color:var(--teal);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pksize{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.pksize button{width:44px;height:40px;border-radius:10px;background:var(--soft);font-weight:800;border:1px solid var(--line)}
+.pksize button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pkopts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13.5px;font-weight:600}
+.pkopts input{width:18px;height:18px;vertical-align:-3px;accent-color:var(--teal)}
+.pkstage{margin-top:12px;border-radius:18px;background:linear-gradient(135deg,var(--navy),#0d3d5e 60%,var(--teal));color:#fff;padding:14px;min-height:150px;display:grid;place-items:center}
+.pkname{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.pkq{font-size:64px;font-weight:800;color:var(--gold)}
+.pkroll{font-size:24px;font-weight:800;opacity:.85}
+.pkav{width:64px;height:64px;font-size:22px;border:3px solid var(--gold)}
+.pkwin{font-size:26px;font-weight:800;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.pkwin{animation:none}}
+#pkGroups{width:100%}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;width:100%}
+.pkg{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px}
+.pkg b{color:var(--gold);font-size:14px}.pkg ol{margin:4px 0 0;padding-inline-start:24px;list-style:arabic-indic;font-size:14px;font-weight:600}
 </style>
+<style>nav.tabs{grid-template-columns:repeat(4,1fr)}nav.tabs button[data-t=ach]{display:none}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -232,6 +260,8 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
 <symbol id="t-grade" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 <symbol id="t-log" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="t-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="t-ach" viewBox="0 0 24 24"><path d="M8 2.5h8l-1.6 6.2h-4.8z" fill="currentColor" opacity=".35"/><path d="M8 2.5l2.6 6.4M16 2.5l-2.6 6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
 </defs></svg>
 
 <header class="top">
@@ -246,7 +276,7 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
     <span class="sp"></span>
     <button type="button" class="gear" id="setBtn" aria-label="الإعدادات"><svg width="24" height="24"><use href="#i-gear"/></svg></button>
   </div>
-  <div class="chips" id="clsChips"></div>
+  <div class="row hrow2"><div class="chips" id="clsChips"></div><button class="chip rand" id="hdrRand"><svg width="18" height="18"><use href="#i-dice"/></svg>عشوائي</button></div>
 </header>
 
 <section class="cmd" aria-label="الأوامر الصوتية">
@@ -275,8 +305,10 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
   <button data-t="att"><span class="ti"><svg><use href="#t-att"/></svg></span><span class="tl">الحضور</span></button>
   <button data-t="grades"><span class="ti"><svg><use href="#t-grade"/></svg></span><span class="tl">الدرجات</span></button>
   <button data-t="log"><span class="ti"><svg><use href="#t-log"/></svg></span><span class="tl">السجل</span></button>
+  <button data-t="ach"><span class="ti"><svg><use href="#t-ach"/></svg></span><span class="tl">الإنجاز</span></button>
 </nav>
 
+<div class="achwrap" id="achWrap"><iframe id="achFrame" title="ملف الإنجاز والاستراتيجيات"></iframe></div>
 <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="conf" id="conf" role="status" aria-live="assertive"><span class="cic" id="confIc"></span><div><b id="confT"></b><small id="confS"></small></div></div>
 <div class="toast" id="toast"><div id="toastMsg"></div><button id="toastUndo">تراجع</button></div>
@@ -805,7 +837,7 @@ function vFollow(v,c){
   v.innerHTML=`<div class="bar"><input class="search" id="q" placeholder="ابحث عن طالب…" value="${esc(q)}">
    <button class="btn ${multi?'nav':''}" id="multi">${multi?'إلغاء التحديد':'تحديد متعدد'}</button>
    ${multi?`<button class="btn pri" id="multiGo">تقييم المحدَّدين (${ar(selected.size)})</button><button class="btn" id="selAll">تحديد الكل</button>`:''}
-   <button class="btn" id="rand">اختيار عشوائي</button></div>
+   <button class="btn" id="rand"><svg width="18" height="18"><use href="#i-dice"/></svg>اختيار عشوائي</button></div>
   <div class="list">${list.map(s=>{
     const i=c.students.indexOf(s);const today=evs(c.id).filter(e=>e.s===s.id&&e.d===day);
     const tp=today.reduce((a,e)=>a+e.p,0);const tot=total(c.id,s.id);
@@ -817,7 +849,7 @@ function vFollow(v,c){
   $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
   $('#multi').onclick=()=>{multi=!multi;selected.clear();render()};
   if(multi){$('#multiGo').onclick=()=>{if(selected.size)openBeh(c.students.filter(s=>selected.has(s.id)))};$('#selAll').onclick=()=>{c.students.forEach(s=>selected.add(s.id));render()}}
-  $('#rand').onclick=()=>{const A2=dat(c.id).att[day]||{};const pool=c.students.filter(s=>A2[s.id]!=='absent');if(!pool.length)return;const s=pool[Math.floor(Math.random()*pool.length)];openBeh([s],'وقع الاختيار على:')};
+  $('#rand').onclick=()=>openPicker(c,'pick');
   v.querySelectorAll('.st').forEach(b=>b.onclick=()=>{const s=c.students.find(x=>x.id===b.dataset.s);if(multi){selected.has(s.id)?selected.delete(s.id):selected.add(s.id);render()}else openBeh([s])});
 }
 function openBeh(ss,pre){
@@ -940,7 +972,7 @@ function vSet(v,c){
     <div class="row" style="flex-wrap:wrap"><label class="note">الحد الأعلى <input class="inp" style="width:80px" data-cat="${i}" data-k="max" inputmode="decimal" value="${x.max}"></label>
     <label class="note">درجة البداية <input class="inp" style="width:80px" data-cat="${i}" data-k="base" inputmode="decimal" value="${x.base}"></label>
     <label class="note">قيمة النقطة <input class="inp" style="width:80px" data-cat="${i}" data-k="step" inputmode="decimal" value="${x.step}"></label></div></div>`).join('')}
-   <p class="note">مثال: البداية ٣٢ من ٤٠ وقيمة النقطة ١ ← كل «مميز» (+٢) يرفع الطالب درجتين، وكل «مشاغب» (−٢) ينزله درجتين. لتبدأ الدرجة كاملة اجعل البداية = الحد الأعلى.</p>
+   <p class="note">الدرجة تبدأ كاملة (البداية = الحد الأعلى) وتُخصم منها المخالفات: مشاغبة −٠٫٢٥، غير مشارك −٠٫١٠، لم يفهم الدرس −٠٫٠٥، الهروب −١.</p>
    <button class="btn pri" id="catSave">حفظ الفئات</button></div>
   <div class="card"><h4>التقييمات (السلوكيات) ونقاطها وكلماتها الصوتية</h4>
    <p class="note">«الكلمات الصوتية» هي ما تقوله ليُفهم التقييم، افصل بينها بفاصلة. مثال: لـ«مميز»: ممتاز، رائع، بطل.</p>
@@ -1010,7 +1042,7 @@ function flashCards(ids){requestAnimationFrame(()=>ids.forEach(id=>{const el=doc
 
 /* ============ الأحداث العامة ============ */
 $('#setBtn').onclick=()=>{tab=tab==='set'?'follow':'set';multi=false;selected.clear();render();scrollTo({top:0})};
-$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;multi=false;selected.clear();render();scrollTo({top:0})};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='ach'){openAch();return}tab=b.dataset.t;multi=false;selected.clear();render();scrollTo({top:0})};
 $('#clsChips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S.cur=b.dataset.c;q='';mark('meta');render()};
 const shift=n=>{const d=kdate(day);d.setDate(d.getDate()+n);day=dkey(d);render()};
 $('#dPrev').onclick=()=>shift(-1);$('#dNext').onclick=()=>shift(1);$('#dToday').onclick=()=>{day=dkey(new Date());render()};
@@ -1094,6 +1126,61 @@ setMode('…يتحقق من الميكروفون',false);
   }catch(e){dict=null;setMode('الإملاء: ميكروفون لوحة المفاتيح (اضغط الزر للإرشاد)',false)}
   try{sample=await CU('sample')}catch(e){sample=null}
 })();
+
+
+/* ============ الاختيار العشوائي ============ */
+const PK={used:{},mode:'pick',size:4,exAbs:true,noRep:true,last:null,groups:null};
+function pkPool(c){const A=dat(c.id).att[day]||{};return c.students.filter(s=>!PK.exAbs||A[s.id]!=='absent')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function chunk(list,n){const g=[];for(let i=0;i<list.length;i+=n)g.push(list.slice(i,i+n));
+  if(g.length>1&&g[g.length-1].length<Math.ceil(n/2)){const r=g.pop();r.forEach((s,i)=>g[i%g.length].push(s))}return g}
+function openPicker(c,mode,size,label){
+  if(!c)return;if(mode)PK.mode=mode;if(size)PK.size=size;PK.label=label||PK.label||'';
+  if(mode||size)PK.groups=null;
+  const used=PK.used[c.id]||(PK.used[c.id]=new Set());
+  const pool=pkPool(c);const left=pool.filter(s=>!used.has(s.id)).length;
+  const modes=[['pick','طالب واحد'],['pairs','ثنائيات'],['groups','مجموعات']];
+  openSheet(`<div class="grab"></div>
+  <div class="row"><h3 class="nm">الاختيار العشوائي</h3><button class="btn" id="pkClose">إغلاق</button></div>
+  <p class="note" style="margin:4px 0 10px">${esc(c.name)}${PK.label?'، '+esc(PK.label):''}، ${ar(pool.length)} طالباً${PK.exAbs?' (بدون الغائبين)':''}</p>
+  <div class="pkseg">${modes.map(([k,l])=>`<button data-pm="${k}" class="${PK.mode===k?'on':''}">${l}</button>`).join('')}</div>
+  ${PK.mode==='groups'?`<div class="pksize"><span>عدد الطلاب في المجموعة:</span>${[3,4,5,6].map(n=>`<button data-ps="${n}" class="${PK.size===n?'on':''}">${ar(n)}</button>`).join('')}</div>`:''}
+  <div class="pkopts"><label><input type="checkbox" id="pkAbs" ${PK.exAbs?'checked':''}> استبعاد الغائبين</label>${PK.mode==='pick'?`<label><input type="checkbox" id="pkRep" ${PK.noRep?'checked':''}> بدون تكرار حتى يُختار الجميع</label>`:''}</div>
+  <div class="pkstage" id="pkStage">${PK.mode==='pick'?`<div class="pkname" id="pkName">${PK.last&&pool.some(s=>s.id===PK.last.id)?pkCard(c,PK.last):'<span class="pkq">؟</span>'}</div>`:`<div id="pkGroups">${PK.groups?pkGroupsHTML(PK.groups):'<div class="empty" style="padding:18px">اضغط «وزّع» لتكوين '+(PK.mode==='pairs'?'الثنائيات':'المجموعات')+'</div>'}</div>`}</div>
+  <div class="bar" style="margin-top:12px">
+   <button class="btn pri" id="pkGo">${PK.mode==='pick'?'اسحب طالباً':'وزّع عشوائياً'}</button>
+   ${PK.mode==='pick'?`${PK.last?'<button class="btn nav" id="pkRate">قيّم الطالب</button>':''}<button class="btn" id="pkReset">إعادة الدورة</button>`:`${PK.groups?'<button class="btn" id="pkCopy">نسخ التوزيع</button>':''}`}
+  </div>
+  ${PK.mode==='pick'?`<p class="note" id="pkInfo">${PK.noRep?`لم يُختر بعد: ${ar(left)} من ${ar(pool.length)}`:'قد يتكرر الاسم نفسه'}</p>`:''}`);
+  $('#pkClose').onclick=closeSheet;
+  document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>openPicker(c,b.dataset.pm));
+  document.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>openPicker(c,null,+b.dataset.ps));
+  $('#pkAbs').onchange=e=>{PK.exAbs=e.target.checked;PK.groups=null;openPicker(c)};
+  if($('#pkRep'))$('#pkRep').onchange=e=>{PK.noRep=e.target.checked;openPicker(c)};
+  if($('#pkReset'))$('#pkReset').onclick=()=>{used.clear();PK.last=null;openPicker(c)};
+  if($('#pkRate'))$('#pkRate').onclick=()=>{const s=PK.last;closeSheet();if(s)openBeh([s],'وقع الاختيار على:')};
+  if($('#pkCopy'))$('#pkCopy').onclick=async()=>{const t=PK.groups.map((g,i)=>(PK.mode==='pairs'?'الثنائي ':'المجموعة ')+ar(i+1)+': '+g.map(s=>s.n).join('، ')).join('\n');try{await navigator.clipboard.writeText(t);showToast('تم نسخ التوزيع',false)}catch(e){showToast('تعذّر النسخ',false)}};
+  $('#pkGo').onclick=()=>{
+    const pool=pkPool(c);if(!pool.length){showToast('لا يوجد طلاب حاضرون',false);return}
+    if(PK.mode!=='pick'){PK.groups=chunk(shuffle(pool),PK.mode==='pairs'?2:PK.size);beep&&beep(true);openPicker(c);return}
+    let cand=PK.noRep?pool.filter(s=>!used.has(s.id)):pool;if(!cand.length){used.clear();cand=pool}
+    const s=cand[Math.floor(Math.random()*cand.length)];const box=$('#pkName');const go=$('#pkGo');go.disabled=true;
+    let k=0;const iv=setInterval(()=>{const r=pool[Math.floor(Math.random()*pool.length)];box.innerHTML=`<span class="pkroll">${esc(r.n)}</span>`;
+      if(++k>18){clearInterval(iv);used.add(s.id);PK.last=s;try{beep(true)}catch(e){}openPicker(c);try{speak(s.n)}catch(e){}}},65);
+  };
+}
+function pkCard(c,s){const i=c.students.indexOf(s);return `<span class="av pkav" style="background:${AVC[(i<0?0:i)%AVC.length]}">${esc(initials(s.n))}</span><b class="pkwin">${esc(s.n)}</b>`}
+function pkGroupsHTML(G){return `<div class="pkgrid">${G.map((g,i)=>`<div class="pkg"><b>${PK.mode==='pairs'?'الثنائي':'المجموعة'} ${ar(i+1)}</b><ol>${g.map(s=>`<li>${esc(s.n)}</li>`).join('')}</ol></div>`).join('')}</div>`}
+
+/* ============ ملف الإنجاز (حقيبة المعلم داخل حصّتي) ============ */
+function openAch(){const w=$('#achWrap');const f=$('#achFrame');if(!f.src)f.src='portfolio.html';w.classList.add('show');document.body.style.overflow='hidden'}
+function closeAch(){$('#achWrap').classList.remove('show');document.body.style.overflow=''}
+window.hissatiAPI={
+  classes:()=>S.classes.map(c=>({id:c.id,name:c.name,count:c.students.length})),
+  pick:(mode,size,label,cid)=>{const c=cid?S.classes.find(x=>x.id===cid):cls();if(!c){showToast('أضف فصلاً أولاً',false);return}openPicker(c,mode||'pick',size||4,label||'')},
+  close:closeAch
+};
+$('#hdrRand').onclick=()=>{const c=cls();if(c)openPicker(c,'pick')};
 
 /* ============ البدء ============ */
 if(!loadLocal())freshState();

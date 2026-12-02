@@ -108,6 +108,7 @@ nav.tabs button:active .ti{transform:scale(.92)}
 .gear:active{transform:rotate(60deg)}
 .gear.on{background:#fff;color:var(--navy)}
 #mic,#micMode,#chromeGuide,#kbGuide{display:none!important}
+.sndb{width:44px;padding:0;justify-content:center}
 /* بطاقة الطالب القابلة للتوسيع */
 .stc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
 .stc .st{border:0;border-radius:0;background:transparent;cursor:pointer}
@@ -662,6 +663,7 @@ function undo(){
 function fullNames(ss){if(ss.length>4)return ar(ss.length)+(ss.length>10?' طالباً':' طلاب');return ss.map(s=>s.n).join('، و')}
 function applyBeh(students,bids,count){
   const g=uid(),ops=[];
+  {sfx(bids.includes('b10')?'proj':bids.some(b=>b[0]==='n')?'neg':'pos')}
   students.forEach(s=>bids.forEach(b=>{for(let k=0;k<count;k++){const e=addEvent(s.id,b,g);if(e)ops.push({k:'ev',cid:e.c,id:e.i})}}));
   if(bids.includes('n12'))students.forEach(s=>setAtt(s.id,'late',ops));
   const bn=bids.map(b=>{const x=beh(b);return x.n+' ('+sgn(x.p*count)+')'}).join('، ');
@@ -1021,6 +1023,9 @@ function vSet(v,c){
    <p class="note">«الكلمات الصوتية» هي ما تقوله ليُفهم التقييم، افصل بينها بفاصلة. مثال: لـ«مميز»: ممتاز، رائع، بطل.</p>
    <div id="bList">${S.beh.map((b,i)=>`<div class="brow"><input data-b="${i}" data-k="n" value="${esc(b.n)}" aria-label="الاسم"><input data-b="${i}" data-k="p" inputmode="decimal" value="${b.p}" aria-label="النقاط"><select data-b="${i}" data-k="cat" aria-label="الفئة">${S.cats.map(x=>`<option value="${esc(x.id)}" ${x.id===b.cat?'selected':''}>${esc(x.n)}</option>`).join('')}</select><button class="btn red" data-bdel="${i}" aria-label="حذف">✕</button></div><div class="syn"><input class="inp" data-b="${i}" data-k="syn" value="${esc(b.syn||'')}" placeholder="كلمات صوتية مرادفة" aria-label="كلمات صوتية"></div>`).join('')}</div>
    <div class="bar"><button class="btn" id="bAddP">+ تقييم إيجابي</button><button class="btn" id="bAddN">+ تقييم سلبي</button><button class="btn pri" id="bSave">حفظ التقييمات</button></div></div>
+  <div class="card"><h4>الأصوات</h4>
+   <label class="row"><input type="checkbox" id="oSfx" ${sfxOn()?'checked':''} style="width:22px;height:22px"> أصوات التقييم والاختيار العشوائي والتوزيع</label>
+   <p class="note" style="margin-bottom:0">نغمة مبهجة للتقييم الإيجابي، ونغمة منخفضة للسلبي، وتكتكة أثناء السحب والتوزيع العشوائي.</p></div>
   <div class="card"><h4>الأوامر الصوتية</h4>
    <label class="row" style="margin-bottom:8px"><input type="checkbox" id="oAuto" ${S.opt.auto?'checked':''} style="width:22px;height:22px"> نفّذ تلقائياً بعد التوقف عن الإملاء بلوحة المفاتيح</label>
    <label class="row" style="margin-bottom:8px"><input type="checkbox" id="oSpk" ${S.opt.speak?'checked':''} style="width:22px;height:22px"> اقرأ لي التأكيد بصوت بعد كل أمر (اسم الطالب والتقييم)</label>
@@ -1052,12 +1057,26 @@ function vSet(v,c){
   $('#bkOut').onclick=async()=>{const d=new Date();const ok=await saveFile('حصتي-نسخة-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.json',new Blob([JSON.stringify({app:'hissati',v:1,S,D,EV})],{type:'application/json'}));showToast(ok?'تم تنزيل النسخة الاحتياطية':'تعذّر التنزيل',false)};
   $('#bkIn').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{let j;try{j=JSON.parse(t)}catch(_){showToast('الملف غير صالح',false);return}if(!j||!j.S||!j.S.classes){showToast('الملف ليس نسخة من حصّتي',false);return}
     confirmBox('استعادة النسخة ستستبدل كل البيانات الحالية ('+j.S.classes.length+' فصول). متابعة؟',()=>{S=j.S;D=j.D||{};EV=j.EV||{};Object.values(EV).forEach(a=>a.forEach(x=>{if(!x.c)x.c=Object.keys(EV).find(k=>EV[k]===a)}));upgrade();saveAll();render();showToast('تمت الاستعادة',false)})})};
+  $('#oSfx').onchange=e=>{S.opt.sfx=e.target.checked;mark('meta');if(e.target.checked)sfx('pos')};
   $('#oSpk').onchange=e=>{S.opt.speak=e.target.checked;mark('meta');if(e.target.checked)speak('سأقرأ لك التأكيد بعد كل أمر')};
 }
 
 /* ============ تأكيد مرئي ومسموع ============ */
 let fromCmd=false,tts=null,confT;
-function beep(ok){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=beep.c||(beep.c=new A());const o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?880:220;o.type=ok?'sine':'square';g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+(ok?.25:.45));o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+(ok?.25:.45))}catch(e){}}
+/* ============ المؤثرات الصوتية ============ */
+const sfxOn=()=>!(S.opt&&S.opt.sfx===false);
+function actx(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;const c=actx.c||(actx.c=new A());if(c.state==='suspended')c.resume();return c}
+function tone(f,d,{type='sine',vol=.16,at=0,glide=0}={}){const c=actx();if(!c)return;const t=c.currentTime+at;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(glide)o.frequency.exponentialRampToValueAtTime(glide,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)}
+function sfx(k,x){if(!sfxOn())return;try{sfx.last=Date.now();
+  if(k==='tick'){const f=520+(x||0)*28;tone(f,.045,{type:'triangle',vol:.12});tone(f*2,.03,{type:'sine',vol:.05})}
+  else if(k==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,.32,{at:i*.085,vol:.15}));tone(1568,.5,{at:.34,vol:.07,type:'triangle'})}
+  else if(k==='groups'){[392,523,659,784,1047].forEach((f,i)=>tone(f,.28,{at:i*.07,vol:.13,type:'triangle'}))}
+  else if(k==='pos'){tone(880,.16,{vol:.14});tone(1320,.26,{at:.09,vol:.13})}
+  else if(k==='neg'){tone(330,.22,{type:'triangle',vol:.16,glide:220});tone(196,.3,{at:.12,type:'triangle',vol:.12})}
+  else if(k==='proj'){[659,784,988,1319].forEach((f,i)=>tone(f,.25,{at:i*.07,vol:.14}))}
+}catch(e){}}
+function beep(ok){if(sfx.last&&Date.now()-sfx.last<700)return;sfx(ok?'pos':'neg')}
 function speak(t){
   if(!S.opt.speak)return;
   if(tts){tts.speak(t,{language:'ar',rate:1.05}).catch(()=>webSpeak(t));return}
@@ -1539,6 +1558,8 @@ function openShareAll(c){
     if(t.dataset.m==='trash')openTrash(c)};
 }
 
+const SND_ON='<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const SND_OFF='<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 /* ============ الاختيار العشوائي ============ */
 const PK={used:{},mode:'pick',size:4,exAbs:true,noRep:true,last:null,groups:null};
 function pkPool(c){const A=dat(c.id).att[day]||{};return c.students.filter(s=>!PK.exAbs||A[s.id]!=='absent')}
@@ -1552,7 +1573,7 @@ function openPicker(c,mode,size,label){
   const pool=pkPool(c);const left=pool.filter(s=>!used.has(s.id)).length;
   const modes=[['pick','طالب واحد'],['pairs','ثنائيات'],['groups','مجموعات']];
   openSheet(`<div class="grab"></div>
-  <div class="row"><h3 class="nm">الاختيار العشوائي</h3><button class="btn" id="pkClose">إغلاق</button></div>
+  <div class="row"><h3 class="nm">الاختيار العشوائي</h3><button class="btn sndb" id="pkSnd" aria-label="الصوت">${sfxOn()?SND_ON:SND_OFF}</button><button class="btn" id="pkClose">إغلاق</button></div>
   <p class="note" style="margin:4px 0 10px">${esc(c.name)}${PK.label?'، '+esc(PK.label):''}، ${ar(pool.length)} طالباً${PK.exAbs?' (بدون الغائبين)':''}</p>
   <div class="pkseg">${modes.map(([k,l])=>`<button data-pm="${k}" class="${PK.mode===k?'on':''}">${l}</button>`).join('')}</div>
   ${PK.mode==='groups'?`<div class="pksize"><span>عدد الطلاب في المجموعة:</span>${[3,4,5,6].map(n=>`<button data-ps="${n}" class="${PK.size===n?'on':''}">${ar(n)}</button>`).join('')}</div>`:''}
@@ -1564,6 +1585,7 @@ function openPicker(c,mode,size,label){
   </div>
   ${PK.mode==='pick'?`<p class="note" id="pkInfo">${PK.noRep?`لم يُختر بعد: ${ar(left)} من ${ar(pool.length)}`:'قد يتكرر الاسم نفسه'}</p>`:''}`);
   $('#pkClose').onclick=closeSheet;
+  $('#pkSnd').onclick=()=>{S.opt.sfx=!sfxOn();mark('meta');$('#pkSnd').innerHTML=sfxOn()?SND_ON:SND_OFF;if(sfxOn())sfx('pos');showToast(sfxOn()?'الأصوات تعمل':'الأصوات مكتومة',false)};
   document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>openPicker(c,b.dataset.pm));
   document.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>openPicker(c,null,+b.dataset.ps));
   $('#pkAbs').onchange=e=>{PK.exAbs=e.target.checked;PK.groups=null;openPicker(c)};
@@ -1573,11 +1595,13 @@ function openPicker(c,mode,size,label){
   if($('#pkCopy'))$('#pkCopy').onclick=async()=>{const t=PK.groups.map((g,i)=>(PK.mode==='pairs'?'الثنائي ':'المجموعة ')+ar(i+1)+': '+g.map(s=>s.n).join('، ')).join('\n');try{await navigator.clipboard.writeText(t);showToast('تم نسخ التوزيع',false)}catch(e){showToast('تعذّر النسخ',false)}};
   $('#pkGo').onclick=()=>{
     const pool=pkPool(c);if(!pool.length){showToast('لا يوجد طلاب حاضرون',false);return}
-    if(PK.mode!=='pick'){PK.groups=chunk(shuffle(pool),PK.mode==='pairs'?2:PK.size);beep&&beep(true);openPicker(c);return}
+    if(PK.mode!=='pick'){const go=$('#pkGo');go.disabled=true;const st=$('#pkGroups');let k=0;
+      const iv=setInterval(()=>{const r=pool[Math.floor(Math.random()*pool.length)];if(st)st.innerHTML=`<div class="pkname"><span class="pkroll">${esc(r.n)}</span></div>`;sfx('tick',k%12);
+        if(++k>16){clearInterval(iv);PK.groups=chunk(shuffle(pool),PK.mode==='pairs'?2:PK.size);sfx('groups');openPicker(c)}},60);return}
     let cand=PK.noRep?pool.filter(s=>!used.has(s.id)):pool;if(!cand.length){used.clear();cand=pool}
     const s=cand[Math.floor(Math.random()*cand.length)];const box=$('#pkName');const go=$('#pkGo');go.disabled=true;
-    let k=0;const iv=setInterval(()=>{const r=pool[Math.floor(Math.random()*pool.length)];box.innerHTML=`<span class="pkroll">${esc(r.n)}</span>`;
-      if(++k>18){clearInterval(iv);used.add(s.id);PK.last=s;try{beep(true)}catch(e){}openPicker(c);try{speak(s.n)}catch(e){}}},65);
+    let k=0;const iv=setInterval(()=>{const r=pool[Math.floor(Math.random()*pool.length)];box.innerHTML=`<span class="pkroll">${esc(r.n)}</span>`;sfx('tick',k%12);
+      if(++k>18){clearInterval(iv);used.add(s.id);PK.last=s;sfx('win');openPicker(c);try{speak(s.n)}catch(e){}}},65);
   };
 }
 function pkCard(c,s){const i=c.students.indexOf(s);return `<span class="av pkav" style="background:${AVC[(i<0?0:i)%AVC.length]}">${esc(initials(s.n))}</span><b class="pkwin">${esc(s.n)}</b>`}

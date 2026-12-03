@@ -107,7 +107,10 @@ nav.tabs button:active .ti{transform:scale(.92)}
 .gear{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);transition:transform .3s,background .2s;flex:none}
 .gear:active{transform:rotate(60deg)}
 .gear.on{background:#fff;color:var(--navy)}
-#mic,#micMode,#chromeGuide,#kbGuide{display:none!important}
+#mic,#micMode,#chromeGuide,#kbGuide,.cmd .exs,#heard{display:none!important}
+.cmdin{position:relative}.cmdin .sic{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none;display:grid}.cmdin input{padding-inline-start:46px!important;padding-inline-end:44px!important}.cmdin input::-webkit-search-cancel-button{display:none}
+.qclr{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--line);color:var(--ink);font-weight:800;display:grid;place-items:center}.qclr[hidden]{display:none}
+.qres{margin:2px 4px 8px;font-weight:700;color:var(--teal);font-size:14px}
 .sndb{width:44px;padding:0;justify-content:center}
 /* بطاقة الطالب القابلة للتوسيع */
 .stc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
@@ -325,10 +328,11 @@ nav.tabs button[data-t=ach] .ti{color:var(--gold)}nav.tabs button[data-t=ach] sv
 </header>
 
 <section class="cmd" aria-label="الأوامر الصوتية">
-  <form class="cmdin" id="cmdForm">
+  <form class="cmdin" id="cmdForm" role="search">
     <button type="button" class="mic" id="mic" aria-label="تحدّث"><svg width="28" height="28"><use href="#i-mic"/></svg></button>
-    <input id="cmd" autocomplete="off" placeholder="اكتب: فراس عبدالفتاح ممتاز…" aria-label="الأمر">
-    <button class="go" type="submit">نفّذ</button>
+    <span class="sic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+    <input id="cmd" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث عن طالب: الاسم أو العائلة أو أي حرف" aria-label="البحث عن طالب">
+    <button type="button" class="qclr" id="qClr" aria-label="مسح البحث" hidden>✕</button>
   </form>
   <details class="exs"><summary>أمثلة على الأوامر</summary><div class="hint" id="hint"><span class="ex">فراس عبدالفتاح نجمة</span><span class="ex">أحمد وخالد صح</span><span class="ex">فراس ٣ نجمات وسعد عدم حل واجبين</span><span class="ex">الكل حاضر</span><span class="ex">سعد غائب</span><span class="ex">تراجع</span></div></details>
   <div class="heard" id="heard" aria-live="polite"></div>
@@ -882,13 +886,14 @@ function render(){
 }
 function vFollow(v,c){
   const A=dat(c.id).att[day]||{};
-  const list=c.students.filter(s=>!q||N(s.n).includes(N(q)));
-  v.innerHTML=`<div class="bar"><input class="search" id="q" placeholder="ابحث عن طالب…" value="${esc(q)}">
+  const NS=x=>N(x).replace(/\s+/g,'').replace(/^ال/,'');const qq=NS(q);
+  const list=c.students.filter(s=>!qq||N(s.n).replace(/\s+/g,'').includes(qq));
+  if(qq&&list.length===1)EXP.add(list[0].id);
+  v.innerHTML=`${qq?`<p class="qres">${list.length?`${ar(list.length)} ${list.length===1?'طالب':list.length===2?'طالبان':'طلاب'} — «${esc(q)}»`:`لا يوجد طالب يطابق «${esc(q)}»`}</p>`:''}<div class="bar">
    <button class="btn ${multi?'nav':''}" id="multi">${multi?'إلغاء التحديد':'تحديد متعدد'}</button>
    ${multi?`<button class="btn pri" id="multiGo">تقييم المحدَّدين (${ar(selected.size)})</button><button class="btn" id="selAll">تحديد الكل</button>`:''}
    <button class="btn" id="rand"><svg width="18" height="18"><use href="#i-dice"/></svg>اختيار عشوائي</button><button class="btn shr" id="shareAll">${SVGI.share} مشاركة التقييمات PDF</button></div>
   <div class="list">${list.map(s=>stuCardHTML(c,s,A)).join('')||'<div class="empty">لا يوجد طلاب</div>'}</div>`;
-  $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
   $('#multi').onclick=()=>{multi=!multi;selected.clear();render()};
   if(multi){$('#multiGo').onclick=()=>{if(selected.size)openBeh(c.students.filter(s=>selected.has(s.id)))};$('#selAll').onclick=()=>{c.students.forEach(s=>selected.add(s.id));render()}}
   $('#rand').onclick=()=>openPicker(c,'pick');
@@ -1108,14 +1113,12 @@ function flashCards(ids){requestAnimationFrame(()=>ids.forEach(id=>{const el=doc
 /* ============ الأحداث العامة ============ */
 $('#setBtn').onclick=()=>{tab=tab==='set'?'follow':'set';multi=false;selected.clear();render();scrollTo({top:0})};
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='ach'){openAch();return}tab=b.dataset.t;multi=false;selected.clear();render();scrollTo({top:0})};
-$('#clsChips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S.cur=b.dataset.c;q='';mark('meta');render()};
+$('#clsChips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S.cur=b.dataset.c;q='';$('#cmd').value='';$('#qClr').hidden=true;mark('meta');render()};
 const shift=n=>{const d=kdate(day);d.setDate(d.getDate()+n);day=dkey(d);render()};
 $('#dPrev').onclick=()=>shift(-1);$('#dNext').onclick=()=>shift(1);$('#dToday').onclick=()=>{day=dkey(new Date());render()};
-$('#cmdForm').onsubmit=e=>{e.preventDefault();clearTimeout(autoT);run($('#cmd').value)};
-$('#hint').onclick=e=>{const x=e.target.closest('.ex');if(x){run(x.textContent)}};
-let autoT,lastLen=0;
-$('#cmd').oninput=e=>{heard(e.target.value);clearTimeout(autoT);const v=e.target.value;const jump=v.length-lastLen;lastLen=v.length;
-  if(S.opt.auto&&v.trim()&&!listening)autoT=setTimeout(()=>{if($('#cmd').value.trim()){lastLen=0;run($('#cmd').value)}},jump>=4?1500:2600)};
+$('#cmdForm').onsubmit=e=>{e.preventDefault();$('#cmd').blur()};
+$('#cmd').oninput=e=>{q=e.target.value;$('#qClr').hidden=!q;if(tab!=='follow'){tab='follow'}render();scrollTo({top:0})};
+$('#qClr').onclick=()=>{q='';$('#cmd').value='';$('#qClr').hidden=true;render();$('#cmd').focus()};
 
 /* ============ الميكروفون ============ */
 let dict=null,listening=false,kbMode=false;

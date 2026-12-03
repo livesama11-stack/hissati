@@ -402,8 +402,7 @@ const BEH0=[
  B('b2','متقن',0,'c2','target','اتقن، متمكن'),
  B('b3','حفظ',0,'c2','book','حافظ، سمّع، تسميع'),
  B('b4','حل الواجب',0,'c1','bookok','حل واجبه، سوى الواجب، واجبه'),
- B('b5','مميز',0,'c1','star','ممتاز، رائع، مبدع، شاطر، بطل، متميز، ذكي'),
- B('b6','نجمة',0,'c1','star','نجمه، نجوم، نجمتين'),
+ B('b5','مميز',0,'c1','star','ممتاز، رائع، مبدع، شاطر، بطل، متميز، ذكي، نجمة، نجمه، نجوم، نجمتين'),
  B('b7','مشاركة',0,'c1','hand','شارك، يشارك، مشاركه، تفاعل، متفاعل'),
  B('b8','مؤدب',0,'c1','shield','محترم، خلوق، منضبط'),
  B('b9','تطبيق عملي',0,'c1','bulb','نشاط عملي، تطبيق'),
@@ -476,6 +475,11 @@ function applySeeds(){
     Object.values(EV).forEach(a=>a.forEach(e=>{const b=beh(e.b);if(b)e.p=b.p}));
     S.cats.forEach(c=>{c.base=c.max});
     S.seeds.push('points-v3');ch=true}
+  if(!S.seeds.includes('drop-b6')){
+    const used=Object.values(EV).some(a=>a.some(e=>e.b==='b6'));
+    if(!used)S.beh=S.beh.filter(b=>b.id!=='b6');
+    S.beh.forEach(b=>{if(b.id==='b5'&&!/نجمة/.test(b.syn||''))b.syn=(b.syn?b.syn+'، ':'')+'نجمة، نجمه، نجوم، نجمتين'});
+    S.seeds.push('drop-b6');ch=true}
   if(!S.seeds.includes('cat-names-v2')){
     S.cats.forEach(c=>{if(c.id==='c1')c.n='المشاركة والواجبات والمهام الأدائية';if(c.id==='c2')c.n='الاختبار الفتري'});
     S.seeds.push('cat-names-v2');ch=true}
